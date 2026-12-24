@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="Browse current repair services and prices for your phone with HomeFix Mobile.">
+  <title>Choose a Repair Service — HomeFix Mobile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="js/device-brands.js" defer></script>
+  <script src="js/pages.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/service-selection.js" defer></script>
+  <script src="js/service-cart.js" defer></script>
+</head>
+<body>
+  <div class="topline">Bhagalpur's trusted doorstep phone care <span aria-hidden="true">·</span> <a href="tel:+916202128791">Call 6202128791</a></div>
+  <header id="siteHeader"></header>
+  <main class="page-shell wrap" data-page="service-selection">
+    <a class="device-back-link" id="serviceSelectionBack" href="phone-selection.html">← Choose another phone</a>
+    <div class="page-intro">
+      <span class="eyebrow">The right fix for your device</span>
+      <h1 id="serviceSelectionTitle">Available repair services</h1>
+      <p id="serviceSelectionDescription">Choose a repair to see its current estimate and availability.</p>
+    </div>
+    <section class="service-selection-summary" aria-label="Device and availability update frequency">
+      <div>
+        <strong id="serviceSelectionDevice">Loading selected device…</strong>
+        <p>Prices and stock are checked against our latest service catalog.</p>
+      </div>
+      <div class="service-selection-catalog-meta">
+        <span class="service-selection-count" id="serviceSelectionCount" aria-live="polite">Loading services…</span>
+        <span class="service-selection-refresh" id="serviceSelectionRefresh">Live catalog updates every 30 seconds</span>
+      </div>
+    </section>
+    <section class="service-selection-grid" id="serviceSelectionGrid" aria-label="Available repair services" aria-live="polite"></section>
+    <dialog class="service-image-dialog" id="serviceImageDialog" aria-labelledby="serviceImageDialogTitle">
+      <div class="service-image-dialog-heading">
+        <h2 id="serviceImageDialogTitle">Service image</h2>
+        <button class="button outline small" type="button" data-dialog-close aria-label="Close image">Close</button>
+      </div>
+      <img id="serviceImageDialogImage" alt="" hidden>
+      <p class="small-copy" id="serviceImageDialogMessage" hidden></p>
+    </dialog>
+    <p class="empty-state" id="serviceSelectionStatus" role="status" aria-live="polite">Loading repair services…</p>
+    <button class="button outline service-selection-retry" id="serviceSelectionRetry" type="button" hidden>Try again</button>
+    <p class="empty-state" id="serviceSelectionEmpty" hidden>No repair services are listed for this phone yet. Please contact us for help.</p>
+    <aside class="service-cart" id="serviceCart" aria-label="Price summary">
+      <button class="service-cart-heading" id="serviceCartToggle" type="button" aria-controls="serviceCartContent" aria-expanded="false">
+        <span><span class="eyebrow">Your selection</span><strong>Price Summary <span class="service-cart-count" id="serviceCartCount">0</span></strong></span>
+        <span class="service-cart-total-preview" id="serviceCartPreviewTotal">₹0</span>
+      </button>
+      <div class="service-cart-content" id="serviceCartContent">
+        <div class="service-cart-items" id="serviceCartItems" aria-live="polite"></div>
+        <p class="service-cart-empty" id="serviceCartEmpty">Your cart is empty. Add a repair to see your estimate.</p>
+        <dl class="service-cart-totals">
+          <div><dt>Subtotal</dt><dd id="serviceCartSubtotal">₹0</dd></div>
+          <div class="service-cart-grand-total"><dt>Total estimate</dt><dd id="serviceCartTotal">₹0</dd></div>
+        </dl>
+        <p class="service-cart-disclaimer">Final parts, delivery, and technician fees are confirmed before repair.</p>
+        <p class="service-cart-notice" id="serviceCartNotice" role="status" aria-live="polite"></p>
+        <div class="service-cart-auth-choice" id="serviceCartAuthChoices" hidden>
+          <p>How would you like to continue?</p>
+          <a class="button small" id="serviceCartSignup" href="sign-up.html">I'm new — Sign up</a>
+          <a class="button outline small" id="serviceCartLogin" href="login.html">I have an account — Sign in</a>
+        </div>
+        <button class="button service-cart-book" id="serviceCartBook" type="button" disabled>Book Repair Now</button>
+        <button class="button outline small service-cart-close" id="serviceCartClose" type="button">Continue browsing</button>
+      </div>
+    </aside>
+  </main>
+  <footer id="siteFooter"></footer>
+</body>
+</html>

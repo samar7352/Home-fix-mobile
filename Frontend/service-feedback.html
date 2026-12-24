@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="Share feedback about your HomeFix Mobile repair service.">
+  <title>Service Feedback — HomeFix Mobile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="js/device-brands.js" defer></script>
+  <script src="js/pages.js" defer></script>
+  <script src="js/service-feedback.js" defer></script>
+</head>
+<body>
+  <div class="topline">Bhagalpur's trusted doorstep phone care <span aria-hidden="true">·</span> <a href="tel:+916202128791">Call 6202128791</a></div>
+  <header id="siteHeader"></header>
+  <main class="page-shell wrap narrow-shell" data-page="feedback">
+    <div class="page-intro"><span class="eyebrow">Help us improve</span><h1>How was your repair?</h1><p>Your feedback helps us monitor service quality and make every visit better.</p></div>
+    <section class="page-card form-card">
+      <form id="feedbackForm" class="page-form">
+        <div class="field full"><label for="feedbackRating">Overall rating</label><select id="feedbackRating" name="rating" required><option value="">Choose a rating</option><option value="5">5 — Excellent</option><option value="4">4 — Good</option><option value="3">3 — Okay</option><option value="2">2 — Could be better</option><option value="1">1 — Poor</option></select></div>
+        <div class="field full"><label for="feedbackComment">Anything we should know? <span class="label-optional">(optional)</span></label><textarea id="feedbackComment" name="comment" rows="5" maxlength="1000" placeholder="Tell us about your experience"></textarea></div>
+        <div class="field full"><button class="button" type="submit">Send feedback</button></div>
+      </form>
+      <p id="feedbackNotice" class="notice" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+  <footer id="siteFooter"></footer>
+</body>
+</html>

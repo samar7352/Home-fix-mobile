@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="Track a HomeFix Mobile repair booking or order.">
+  <title>Order Tracking — HomeFix Mobile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="js/device-brands.js" defer></script>
+  <script src="js/pages.js" defer></script>
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <div class="topline">Bhagalpur's trusted doorstep phone care <span aria-hidden="true">·</span> <a href="tel:+916202128791">Call 6202128791</a></div>
+  <header id="siteHeader"></header>
+  <main class="page-shell wrap narrow-shell" data-page="tracking">
+    <div class="page-intro"><span class="eyebrow">Stay in the know</span><h1>Track your request</h1><p>Enter your booking reference and the phone number used for the request.</p></div>
+    <section class="page-card form-card"><form id="trackingForm" class="page-form"><div class="field full"><label for="trackingRef">Booking reference</label><input id="trackingRef" name="reference" required placeholder="Example: HF-A1B2C3D4" autocomplete="off"></div><div class="field full"><label for="trackingPhone">Phone number</label><input id="trackingPhone" name="phone" type="tel" required autocomplete="tel"></div><div class="field full"><button class="button" type="submit">Find my request</button></div></form><div id="trackingResult" class="tracking-result" aria-live="polite"></div><p class="small-copy">For privacy, your phone number is required to view booking details.</p></section>
+  </main>
+  <footer id="siteFooter"></footer>
+</body>
+</html>

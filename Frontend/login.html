@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="Sign in to your HomeFix Mobile account.">
+  <title>Sign In — HomeFix Mobile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="js/device-brands.js" defer></script>
+  <script src="js/pages.js" defer></script>
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <div class="topline">Bhagalpur's trusted doorstep phone care <span aria-hidden="true">·</span> <a href="tel:+916202128791">Call 6202128791</a></div>
+  <header id="siteHeader"></header>
+  <main class="page-shell wrap narrow-shell" data-page="login">
+    <section class="page-card auth-card">
+      <span class="eyebrow">Welcome back</span>
+      <h1>Sign in</h1>
+      <p>Access your HomeFix Mobile profile, repair updates, and saved device photos.</p>
+      <form id="loginForm" class="page-form">
+        <div class="field full"><label for="loginPhone">Phone number or email</label><input id="loginPhone" name="phone" type="text" required autocomplete="username" placeholder="Your phone or email address"></div>
+        <div class="field full"><label for="loginPassword">Password</label><input id="loginPassword" name="password" type="password" required autocomplete="current-password"></div>
+        <div class="field full"><button class="button" type="submit">Sign in</button><p class="notice" data-form-notice role="status" aria-live="polite"></p></div>
+      </form>
+      <p class="auth-switch"><a id="showRecovery" href="#forgot-password">Forgot your password?</a></p>
+      <div class="auth-divider"><span>or continue with</span></div>
+      <div id="googleSignIn" class="google-signin" aria-label="Sign in with Google"></div>
+      <p id="googleNotice" class="notice" role="status" aria-live="polite"></p>
+      <p class="small-copy">New to HomeFix Mobile? <a href="sign-up.html">Create an account</a></p>
+
+      <section id="forgotPasswordPanel" class="recovery-panel" hidden aria-labelledby="recoveryHeading">
+        <span class="eyebrow">Account recovery</span>
+        <h2 id="recoveryHeading">Reset your password</h2>
+        <p>We’ll send a one-time verification code by email or SMS using the contact details on your account.</p>
+        <form id="forgotPasswordForm" class="page-form">
+          <div class="field full"><label for="recoveryIdentifier">Email or phone</label><input id="recoveryIdentifier" name="identifier" type="text" required autocomplete="username" placeholder="Email address or phone number"></div>
+          <div class="field full"><button class="button" type="submit">Send verification code</button><p class="notice" data-form-notice role="status" aria-live="polite"></p></div>
+        </form>
+        <form id="resetCodeForm" class="page-form" hidden>
+          <input id="resetIdentifier" name="identifier" type="hidden">
+          <div class="field full"><label for="resetCode">Six-digit verification code</label><input id="resetCode" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" required></div>
+          <div class="field full"><label for="resetPassword">New password</label><input id="resetPassword" name="password" type="password" minlength="8" maxlength="72" autocomplete="new-password" required><small class="small-copy">Use at least 8 characters.</small></div>
+          <div class="field full"><button class="button" type="submit">Verify code and reset password</button><p class="notice" data-form-notice role="status" aria-live="polite"></p></div>
+        </form>
+        <p id="recoveryComplete" class="notice" role="status" aria-live="polite" hidden></p>
+        <p class="small-copy">You can request another code after the short cooldown. Need help? <a href="tel:+916202128791">Call 6202128791</a>.</p>
+        <button id="closeRecovery" class="button outline small" type="button">Back to sign in</button>
+      </section>
+    </section>
+  </main>
+  <footer id="siteFooter"></footer>
+</body>
+</html>

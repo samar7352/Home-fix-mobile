@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="Review your HomeFix Mobile booking reference and repair fee estimate.">
+  <title>Booking Confirmation — HomeFix Mobile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="js/device-brands.js" defer></script>
+  <script src="js/pages.js" defer></script>
+  <script src="js/booking-confirmation.js" defer></script>
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <div class="topline">Bhagalpur's trusted doorstep phone care <span aria-hidden="true">·</span> <a href="tel:+916202128791">Call 6202128791</a></div>
+  <header id="siteHeader"></header>
+  <main class="page-shell wrap narrow-shell" data-page="booking-confirmation">
+    <div class="page-intro"><span class="eyebrow">Booking received</span><h1>Your repair request is in</h1><p>Keep this unique reference handy. Our team will confirm the appointment and share a final estimate before repair work begins.</p></div>
+    <p id="confirmationNotice" class="notice" role="status" aria-live="polite">Loading your booking…</p>
+    <section id="confirmationCard" class="page-card confirmation-card" hidden>
+      <div class="confirmation-heading"><div><span class="eyebrow">Booking reference</span><h2 id="confirmationReference"></h2></div><span id="confirmationStatus" class="repair-status"></span></div>
+      <dl id="confirmationDetails" class="confirmation-details"></dl>
+      <section class="fee-breakdown" aria-labelledby="feeHeading">
+        <h3 id="feeHeading">Fee breakdown</h3>
+        <dl id="confirmationFees"></dl>
+      </section>
+      <p class="booking-fee-notice"><strong>Inspection fee:</strong> ₹99 applies only if you decline the repair after the technician opens your device. Any quoted repair charges will be confirmed with you before the work proceeds.</p>
+      <section id="paymentPanel" class="payment-panel" hidden aria-labelledby="paymentHeading">
+        <div><span class="eyebrow">Secure online payment</span><h3 id="paymentHeading">Pay your confirmed repair quote</h3><p id="paymentStatus" class="small-copy">The ₹99 inspection fee is not collected here.</p></div>
+        <button id="payRepairButton" class="button" type="button">Pay confirmed quote</button>
+        <p id="paymentNotice" class="notice" role="status" aria-live="polite"></p>
+      </section>
+      <div class="confirmation-actions"><a class="button" href="dashboard.html">View my dashboard</a><a class="button outline" href="order-tracking.html">Track this booking</a></div>
+    </section>
+    <form id="confirmationAccessForm" class="page-card page-form confirmation-access" hidden>
+      <p class="small-copy">For privacy, enter the phone number used for this booking to view its details.</p>
+      <div class="field full"><label for="confirmationPhone">Booking phone number</label><input id="confirmationPhone" name="phone" type="tel" required autocomplete="tel"></div>
+      <div class="field full"><button class="button" type="submit">View booking</button></div>
+    </form>
+  </main>
+  <footer id="siteFooter"></footer>
+</body>
+</html>

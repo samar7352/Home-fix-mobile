@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="HomeFix Mobile operations and booking management.">
+  <title>Admin — HomeFix Mobile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+  <script src="/js/clerk-provider.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <main id="authView" class="auth-view">
+    <a class="brand" href="../index.html"><span class="brand-mark"><svg viewBox="0 0 40 40" focusable="false"><path d="M6 18 20 7l14 11"/><path d="M11 16v17h18V16"/><path d="M17 33V22h6v11"/><path d="M27 11V7h4v7"/></svg></span> HomeFix<span> Mobile</span></a>
+    <section class="auth-card">
+      <span class="eyebrow">Operations portal</span>
+      <h1>Welcome back</h1>
+      <p>Sign in with your authorized HomeFix Clerk account.</p>
+      <div id="clerkSignIn"></div>
+      <p class="form-notice" id="loginNotice" role="status" aria-live="polite"></p>
+      <button class="text-button" id="authSignOut" type="button" hidden>Sign out and use another account</button>
+    </section>
+  </main>
+
+  <div id="appView" class="app-view" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html"><span class="brand-mark"><svg viewBox="0 0 40 40" focusable="false"><path d="M6 18 20 7l14 11"/><path d="M11 16v17h18V16"/><path d="M17 33V22h6v11"/><path d="M27 11V7h4v7"/></svg></span> HomeFix<span> Mobile</span></a>
+      <p class="sidebar-label">Workspace</p>
+      <nav class="side-nav" aria-label="Admin sections">
+        <button class="nav-item active" type="button" data-section="overview"><span>▦</span> Overview</button>
+        <button class="nav-item" type="button" data-section="bookings"><span>▤</span> Bookings</button>
+        <button class="nav-item" type="button" data-section="customers"><span>♙</span> Customers</button>
+        <button class="nav-item" type="button" data-section="pricing"><span>₹</span> Pricing</button>
+        <button class="nav-item" type="button" data-section="catalog"><span>▧</span> Service catalog</button>
+        <button class="nav-item" type="button" data-section="warranties"><span>▣</span> Warranties</button>
+        <button class="nav-item" type="button" data-section="about"><span>✦</span> About Me</button>
+        <button class="nav-item" type="button" data-section="inbox"><span>✉</span> Inbox <b id="unreadCount" class="nav-count" hidden></b></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <a href="../index.html">← Back to website</a>
+        <button id="logoutButton" class="logout-button" type="button">Sign out</button>
+      </div>
+    </aside>
+    <div class="main-column">
+      <header class="topbar">
+        <button id="menuButton" class="menu-button" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+        <div><span class="eyebrow">HomeFix Mobile</span><strong id="sectionTitle">Overview</strong></div>
+        <div class="admin-profile"><span class="profile-dot">H</span><span id="adminName">Admin</span></div>
+      </header>
+      <main class="content">
+        <div id="appNotice" class="app-notice" role="status" aria-live="polite"></div>
+        <section class="content-section active" data-panel="overview">
+          <div class="page-heading"><div><span class="eyebrow">Your business at a glance</span><h1>Good day</h1><p>Here’s what’s happening with your repair service.</p></div><button class="secondary-button" data-refresh type="button">↻ Refresh</button></div>
+          <div class="stat-grid">
+            <article class="stat-card"><span class="stat-icon">▤</span><span>Total bookings</span><strong id="statBookings">—</strong><small>All repair requests</small></article>
+            <article class="stat-card"><span class="stat-icon amber">◷</span><span>Pending requests</span><strong id="statPending">—</strong><small>Awaiting confirmation</small></article>
+            <article class="stat-card"><span class="stat-icon blue">♙</span><span>Active users</span><strong id="statActive">—</strong><small>Signed in during the last 30 days</small></article>
+            <article class="stat-card"><span class="stat-icon purple">₹</span><span>Revenue</span><strong id="statRevenue">—</strong><small>From completed bookings</small></article>
+          </div>
+          <div class="overview-grid">
+            <article class="panel revenue-panel"><div class="panel-heading"><div><span class="eyebrow">Completed jobs</span><h2>Revenue summary</h2></div><span class="period-label">Last 6 months</span></div><div id="revenueChart" class="revenue-chart" aria-label="Revenue for the last six months"></div></article>
+            <article class="panel"><div class="panel-heading"><div><span class="eyebrow">Latest updates</span><h2>Recent bookings</h2></div><button class="text-button" data-go="bookings" type="button">View all →</button></div><div id="recentBookings" class="recent-list"></div></article>
+          </div>
+        </section>
+
+        <section class="content-section" data-panel="bookings" hidden>
+          <div class="page-heading"><div><span class="eyebrow">Service operations</span><h1>Bookings</h1><p>Review requests, update progress, quote fee breakdowns, and assign technicians.</p></div><button class="secondary-button" data-refresh type="button">↻ Refresh</button></div>
+          <div class="panel">
+            <p class="small-copy">Set a booking to “Repair declined” only after the device has been opened and the customer declines repair; this marks the mandatory ₹99 inspection fee as due.</p>
+            <div class="table-toolbar"><input id="bookingSearch" type="search" placeholder="Search reference, customer or device" aria-label="Search bookings"><select id="bookingStatus" aria-label="Filter by status"><option value="">All statuses</option><option>Request received</option><option>Confirmed</option><option>In progress</option><option>Ready for pickup</option><option>Completed</option><option>Cancelled</option><option>Repair declined</option></select></div>
+            <div class="table-wrap"><table><thead><tr><th>Request</th><th>Customer</th><th>Device & issue</th><th>Visit</th><th>Status</th><th>Delivery (₹)</th><th>Parts (₹)</th><th>Technician (₹)</th><th>Technician name</th><th>Technician phone</th><th>Total (₹)</th><th></th></tr></thead><tbody id="bookingRows"></tbody></table></div>
+            <p id="bookingEmpty" class="empty-state" hidden>No bookings match this search.</p>
+          </div>
+        </section>
+
+        <section class="content-section" data-panel="customers" hidden>
+          <div class="page-heading"><div><span class="eyebrow">Customer directory</span><h1>Customers</h1><p>Registered HomeFix accounts and their booking history.</p></div><button class="secondary-button" data-refresh type="button">↻ Refresh</button></div>
+          <div class="panel"><div class="table-toolbar"><input id="customerSearch" type="search" placeholder="Search customers" aria-label="Search customers"></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Account</th><th>Email</th><th>Phone</th><th>Bookings</th><th>Since</th></tr></thead><tbody id="customerRows"></tbody></table></div><p id="customerEmpty" class="empty-state" hidden>No customers found.</p></div>
+        </section>
+
+        <section class="content-section" data-panel="pricing" hidden>
+          <div class="page-heading"><div><span class="eyebrow">Service catalog</span><h1>Pricing editor</h1><p>Maintain the current starting price for each repair service.</p></div></div>
+          <form id="pricingForm" class="panel pricing-panel"><div id="pricingRows" class="pricing-rows"></div><div class="pricing-actions"><p id="pricingNotice" class="form-notice" role="status" aria-live="polite"></p><button class="primary-button" type="submit">Save pricing</button></div></form>
+        </section>
+
+        <section class="content-section" data-panel="catalog" hidden>
+          <div class="page-heading"><div><span class="eyebrow">Device and repair inventory</span><h1>Service catalog</h1><p>Manage model images and details, prices, preview images, discounts, and stock by brand, model, and issue.</p></div><button class="secondary-button" data-refresh type="button">↻ Refresh</button></div>
+          <div class="catalog-summary-grid">
+            <article class="stat-card"><span class="stat-icon">▧</span><span>Service entries</span><strong id="catalogEntryCount">—</strong><small>Configured brand/model/issues</small></article>
+            <article class="stat-card"><span class="stat-icon blue">♙</span><span>Brands</span><strong id="catalogBrandCount">—</strong><small>In the service catalog</small></article>
+            <article class="stat-card"><span class="stat-icon amber">◷</span><span>Out of stock</span><strong id="catalogOutOfStockCount">—</strong><small>Needs inventory attention</small></article>
+          </div>
+          <div class="panel catalog-panel">
+            <div class="catalog-toolbar">
+              <div class="catalog-filters">
+                <label>Brand<select id="catalogBrandFilter"><option value="">All brands</option></select></label>
+                <label>Model<select id="catalogModelFilter"><option value="">All models</option></select></label>
+              </div>
+              <div class="catalog-import-export">
+                <button id="addCatalogService" class="primary-button" type="button">Add to Catalog</button>
+                <label class="secondary-button catalog-file-button" for="catalogCsvFile">Import CSV</label>
+                <input id="catalogCsvFile" type="file" accept=".csv,text/csv" hidden>
+                <a class="secondary-button catalog-export-button" href="/api/admin/services/export" download="homefix-repair-services.csv">Export CSV</a>
+              </div>
+            </div>
+            <form id="catalogModelImageForm" class="catalog-model-image-upload">
+              <label>Catalog image for selected brand and model<input name="imageFile" type="file" accept="image/jpeg,image/png,image/webp" required></label>
+              <div class="catalog-model-image-submit"><small id="catalogModelImageUploadContext">Choose a brand and model above to set the image destination.</small><button id="catalogModelImageUploadButton" class="primary-button" type="submit" disabled>Upload image</button></div>
+              <p id="catalogModelImageUploadNotice" class="form-notice" role="status" aria-live="polite"></p>
+            </form>
+            <p class="small-copy catalog-csv-help">Uploaded model images are cropped to 4:3; repair previews are cropped to 3:2 and optimized as WebP.</p>
+            <p class="small-copy catalog-csv-help">CSV columns: brand, model, modelImage, modelDetails, issue, qualityOptions, warrantyDetails, price, discountPercent, previewImage, inStock, specialOffer. Separate quality options with |. Import updates matching entries and adds new ones; use true/false for the toggles. Previous CSV formats are also supported.</p>
+            <p id="catalogNotice" class="form-notice" role="status" aria-live="polite"></p>
+            <form id="catalogServiceForm" class="catalog-editor" hidden>
+              <div class="catalog-editor-heading"><div><span class="eyebrow">Catalog entry</span><h2 id="catalogEditorTitle">Add repair service</h2></div><button id="cancelCatalogEdit" class="text-button" type="button">Cancel</button></div>
+              <input name="id" type="hidden">
+              <div class="catalog-editor-grid">
+                <label>Brand<input name="brand" maxlength="60" required></label>
+                <label>Model<input name="model" maxlength="100" required></label>
+                <label class="catalog-image-field">Model image URL or site path<input name="modelImage" maxlength="1000" type="text" placeholder="/assets/phone-model.jpg"></label>
+                <label class="catalog-image-field">Model details<textarea name="modelDetails" maxlength="500" rows="2" placeholder="A short description shown with this model"></textarea></label>
+                <div class="catalog-issue-quality">
+                  <label>Repair issue<select name="issue" required><option value="">Choose an issue</option><option>Battery Replacement</option><option>Screen Replacement</option><option data-no-quality>Back Glass Replacement</option><option data-no-quality>Charging Jack</option><option data-no-quality>Speaker Repair</option><option data-no-quality>Power Button Repair</option><option data-no-quality>Tempered Glass Replacement</option><option data-no-quality>Mic Repair</option><option data-no-quality>Other / Not Sure</option><option data-no-quality>Software Issue</option></select></label>
+                  <fieldset class="catalog-quality-options"><legend>Available quality</legend><label class="catalog-check"><input name="qualityOptions" type="checkbox" value="Normal Quality"> Normal Quality</label><label class="catalog-check"><input name="qualityOptions" type="checkbox" value="Superb Quality"> Superb Quality</label></fieldset>
+                </div>
+                <label>Starting price (₹)<input name="price" type="number" min="0" max="1000000" step="1" required></label>
+                <label class="catalog-image-field">Warranty details<textarea name="warrantyDetails" maxlength="1000" rows="2" placeholder="Warranty information shown to customers"></textarea></label>
+                <label>Discount (%)<input name="discountPercent" type="number" min="0" max="100" step="1" value="0" required></label>
+                <label class="catalog-image-field">Repair preview URL or site path<input name="previewImage" maxlength="1000" type="text" placeholder="/assets/repair-preview.jpg"></label>
+                <label class="catalog-image-field">Or upload a repair preview (optional)<input name="previewImageFile" type="file" accept="image/jpeg,image/png,image/webp"></label>
+                <label class="catalog-check"><input name="inStock" type="checkbox" checked> In stock</label>
+                <label class="catalog-check"><input name="specialOffer" type="checkbox"> Special offer active</label>
+              </div>
+              <div class="catalog-editor-actions"><p id="catalogEditorNotice" class="form-notice" role="status" aria-live="polite"></p><button class="primary-button" type="submit">Save service</button></div>
+            </form>
+            <div class="table-wrap">
+              <table class="catalog-table"><thead><tr><th>Brand / model / issue</th><th>Price (₹)</th><th>Discount</th><th>Stock</th><th>Offer</th><th></th></tr></thead><tbody id="catalogServiceRows"></tbody></table>
+            </div>
+            <p id="catalogEmpty" class="empty-state" hidden>No catalog entries match these filters. Add a service or import a CSV.</p>
+          </div>
+        </section>
+
+        <section class="content-section" data-panel="warranties" hidden>
+          <div class="page-heading"><div><span class="eyebrow">Warranty operations</span><h1>Warranty controls</h1><p>Set the Super Quality warranty duration and manage access to released customer forms.</p></div></div>
+          <form id="warrantySettingsForm" class="panel pricing-panel">
+            <div class="pricing-row"><label for="superQualityDays">Super Quality warranty period<small>Days from repair completion. New bookings use this default; existing bookings retain their saved period.</small></label><div class="price-input"><input id="superQualityDays" name="superQualityDays" type="number" min="1" max="3650" step="1" required></div></div>
+            <label class="warranty-access-toggle"><input id="allowWarrantyAccess" name="allowWarrantyAccess" type="checkbox"> Allow customers to access released warranty forms</label>
+            <p class="small-copy">When disabled, no customer can open a released form. An eligible admin can release forms after repair completion and confirmed payment, or revoke access for individual bookings from the Bookings table.</p>
+            <div class="pricing-actions"><p id="warrantySettingsNotice" class="form-notice" role="status" aria-live="polite"></p><button class="primary-button" type="submit">Save warranty settings</button></div>
+          </form>
+        </section>
+
+        <section class="content-section" data-panel="about" hidden>
+          <div class="page-heading"><div><span class="eyebrow">Portfolio profile</span><h1>About Me editor</h1><p>Update the public About Me page, project details, links, skills, and photo.</p></div></div>
+          <form id="aboutForm" class="panel about-editor">
+            <section class="about-editor-photo" aria-labelledby="aboutPhotoTitle">
+              <div><span class="eyebrow">Profile image</span><h2 id="aboutPhotoTitle">Your portrait</h2><p>Choose an image, adjust its crop, and upload the finished portrait.</p></div>
+              <img id="aboutPhotoPreview" alt="Current portfolio profile photo" hidden>
+              <div id="aboutPhotoPlaceholder" class="about-photo-placeholder" aria-hidden="true">MSA</div>
+              <input id="aboutPhotoInput" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+              <button id="chooseAboutPhoto" class="secondary-button" type="button">Choose and crop photo</button>
+              <p id="aboutPhotoNotice" class="form-notice" role="status" aria-live="polite"></p>
+            </section>
+            <div class="about-editor-grid">
+              <label>Name<input name="name" maxlength="80" required></label>
+              <label>Role / headline<input name="role" maxlength="100" required></label>
+              <label class="wide">Welcome note<input name="greeting" maxlength="120" required></label>
+              <label class="wide">Your journey<textarea name="journey" rows="4" maxlength="1200" required></textarea></label>
+              <label>Problem-solving &amp; teamwork heading<input name="approachTitle" maxlength="120" required></label>
+              <label class="wide">Problem-solving &amp; teamwork description<textarea name="approachDescription" rows="3" maxlength="800" required></textarea></label>
+              <label class="wide">Skills <small>One per line</small><textarea name="skills" rows="4" maxlength="700" required></textarea></label>
+              <label>Tools section heading<input name="toolsTitle" maxlength="120" required></label>
+              <label>Tools section description<input name="toolsDescription" maxlength="400" required></label>
+              <label>Project name<input name="projectTitle" maxlength="100" required></label>
+              <label>Project link <small>Optional HTTPS link</small><input name="projectUrl" type="url" maxlength="300"></label>
+              <label class="wide">Project description<textarea name="projectDescription" rows="3" maxlength="800" required></textarea></label>
+              <label class="wide">Project highlights <small>One per line</small><textarea name="projectHighlights" rows="3" maxlength="1000" required></textarea></label>
+              <label>Services button label<input name="serviceLabel" maxlength="100" required></label>
+              <label>Services page link<input name="serviceUrl" maxlength="300" required></label>
+              <label class="wide">Services description<textarea name="serviceDescription" rows="3" maxlength="500" required></textarea></label>
+              <label class="wide">Continuous learning note<textarea name="learningNote" rows="2" maxlength="400" required></textarea></label>
+              <label class="wide">Favorite quote<textarea name="quote" rows="2" maxlength="300" required></textarea></label>
+              <label>Quote attribution<input name="quoteAuthor" maxlength="100" required></label>
+              <label>GitHub profile URL<input name="githubUrl" type="url" maxlength="300" required></label>
+              <label>LinkedIn profile URL<input name="linkedinUrl" type="url" maxlength="300" required></label>
+              <label class="wide">Coding tools <small>One per line</small><textarea name="tools" rows="3" maxlength="600" required></textarea></label>
+            </div>
+            <div class="about-editor-actions"><p id="aboutNotice" class="form-notice" role="status" aria-live="polite"></p><button class="primary-button" type="submit">Save About Me content</button></div>
+          </form>
+        </section>
+
+        <section class="content-section" data-panel="inbox" hidden>
+          <div class="page-heading"><div><span class="eyebrow">Customer care</span><h1>Inbox</h1><p>Messages submitted through the website contact form.</p></div><button class="secondary-button" data-refresh type="button">↻ Refresh</button></div>
+          <div id="messageList" class="message-list"></div>
+          <p id="messageEmpty" class="panel empty-state" hidden>Your inbox is clear.</p>
+        </section>
+      </main>
+    </div>
+    <div id="sidebarScrim" class="sidebar-scrim"></div>
+  </div>
+  <div id="photoCropDialog" class="photo-crop-backdrop" hidden>
+    <section class="photo-crop-dialog" role="dialog" aria-modal="true" aria-labelledby="photoCropTitle">
+      <div class="panel-heading"><div><span class="eyebrow">Photo editor</span><h2 id="photoCropTitle">Crop your portrait</h2></div><button id="cancelPhotoCrop" class="secondary-button" type="button">Cancel</button></div>
+      <p>Drag the image to reposition it and use the slider to adjust the crop.</p>
+      <div id="photoCropViewport" class="photo-crop-viewport"><img id="photoCropImage" alt="Profile photo crop preview"></div>
+      <label class="crop-zoom" for="photoCropZoom">Zoom <input id="photoCropZoom" type="range" min="1" max="3" step="0.01" value="1"></label>
+      <div class="crop-actions"><button id="usePhotoCrop" class="primary-button" type="button">Crop and upload</button><p id="photoCropNotice" class="form-notice" role="status" aria-live="polite"></p></div>
+    </section>
+  </div>
+</body>
+</html>

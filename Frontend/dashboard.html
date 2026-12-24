@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="Manage your HomeFix Mobile profile, repair progress, and device photos.">
+  <title>My Account — HomeFix Mobile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="js/device-brands.js" defer></script>
+  <script src="js/pages.js" defer></script>
+  <script src="js/account.js" defer></script>
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <div class="topline">Bhagalpur's trusted doorstep phone care <span aria-hidden="true">·</span> <a href="tel:+916202128791">Call 6202128791</a></div>
+  <header id="siteHeader"></header>
+  <main class="page-shell wrap" data-page="account">
+    <div class="page-intro"><span class="eyebrow">Your HomeFix Mobile account</span><h1 id="welcomeHeading">Your dashboard</h1><p>Keep your profile up to date, follow repair progress, and securely save device photos.</p></div>
+    <p id="accountNotice" class="notice" role="status" aria-live="polite">Loading your account…</p>
+    <div id="accountCard" class="account-dashboard" hidden>
+      <section class="page-card profile-card" aria-labelledby="profileHeading">
+        <div class="profile-heading">
+          <div class="profile-avatar-wrap">
+            <img id="profileAvatar" class="profile-avatar" alt="Your profile photo" hidden>
+            <span id="profileInitial" class="profile-avatar profile-initial" aria-hidden="true"></span>
+          </div>
+          <div><span class="eyebrow">Account details</span><h2 id="profileHeading">Your profile</h2><p>Only you can see and update these details.</p></div>
+        </div>
+        <form id="profileForm" class="page-form profile-form">
+          <div class="field"><label for="accountName">Full name</label><input id="accountName" name="name" required maxlength="80" autocomplete="name"></div>
+          <div class="field"><label for="accountPhone">Phone number</label><input id="accountPhone" name="phone" type="tel" pattern="[0-9\x2B\x28\x29\x20\x2D]{10,20}" autocomplete="tel"></div>
+          <div class="field full"><label for="accountEmail">Email address</label><input id="accountEmail" name="email" type="email" autocomplete="email"></div>
+          <div class="field full profile-form-actions"><button class="button small" type="submit">Save profile</button><p class="notice" data-form-notice role="status" aria-live="polite"></p></div>
+        </form>
+        <form id="profilePhotoForm" class="photo-upload-form">
+          <div class="field"><span class="field-label">Profile picture</span><input id="profilePhotoInput" type="file" accept="image/jpeg,image/png,image/webp" hidden><small class="small-copy">JPEG, PNG or WebP · up to 3 MB. Crop and adjust before saving.</small></div>
+          <button id="chooseProfilePhoto" class="button outline small" type="button">Choose and crop</button>
+          <p class="notice" data-form-notice role="status" aria-live="polite"></p>
+        </form>
+        <div class="account-actions"><a class="button outline small" href="service-booking.html">Book a repair</a><button id="logoutButton" class="button outline small" type="button">Log out</button></div>
+      </section>
+
+      <section id="repairSection" class="dashboard-section" aria-labelledby="repairHeading">
+        <div class="section-heading"><div><span class="eyebrow">Stay in the know</span><h2 id="repairHeading">Your bookings</h2><p class="live-indicator">Status refreshes automatically every 30 seconds while this page is open.</p></div><a class="button outline small" href="service-booking.html">Request a repair</a></div>
+        <div class="booking-tabs" role="tablist" aria-label="Your repair bookings">
+          <button id="activeBookingsTab" class="booking-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="activeBookingsPanel">Active Bookings</button>
+          <button id="bookingHistoryTab" class="booking-tab" type="button" role="tab" aria-selected="false" aria-controls="bookingHistoryPanel" tabindex="-1">Past job history</button>
+        </div>
+        <div id="activeBookingsPanel" role="tabpanel" aria-labelledby="activeBookingsTab"><div id="repairList" class="repair-list" aria-live="polite"></div></div>
+        <div id="bookingHistoryPanel" role="tabpanel" aria-labelledby="bookingHistoryTab" hidden><div id="repairHistoryList" class="repair-list" aria-live="polite"></div></div>
+      </section>
+
+      <section class="page-card photos-card" aria-labelledby="devicePhotosHeading">
+        <div class="section-heading"><div><span class="eyebrow">Device records</span><h2 id="devicePhotosHeading">Device photos</h2></div></div>
+        <p>Save up to five photos to help keep a record of your device. Your files are private to your account.</p>
+        <form id="devicePhotoForm" class="photo-upload-form">
+          <div class="field"><label for="devicePhoto">Choose a device photo</label><input id="devicePhoto" name="photo" type="file" accept="image/jpeg,image/png,image/webp" required><small class="small-copy">JPEG, PNG or WebP · up to 3 MB each</small></div>
+          <button class="button small" type="submit">Upload photo</button>
+          <p class="notice" data-form-notice role="status" aria-live="polite"></p>
+        </form>
+        <div id="devicePhotoList" class="device-photo-grid" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+  <dialog id="profileCropDialog" class="profile-crop-dialog" aria-labelledby="profileCropTitle">
+    <div class="dialog-inner">
+      <div class="dialog-head"><div><span class="eyebrow">Photo editor</span><h2 id="profileCropTitle">Adjust your profile photo</h2></div><button id="cancelProfileCrop" class="icon-button" type="button" aria-label="Cancel crop">×</button></div>
+      <p class="small-copy">Drag to reposition your photo, then adjust the zoom before saving.</p>
+      <div id="profileCropViewport" class="profile-crop-viewport"><img id="profileCropImage" alt="Profile photo crop preview"></div>
+      <label class="profile-crop-zoom" for="profileCropZoom">Zoom <input id="profileCropZoom" type="range" min="1" max="3" step="0.01" value="1"></label>
+      <div class="dialog-actions"><button id="cancelProfileCropButton" class="button outline" type="button">Cancel</button><button id="saveProfileCrop" class="button" type="button">Crop and save</button></div>
+      <p id="profileCropNotice" class="notice" role="status" aria-live="polite"></p>
+    </div>
+  </dialog>
+  <footer id="siteFooter"></footer>
+</body>
+</html>

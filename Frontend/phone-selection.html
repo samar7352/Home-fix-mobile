@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="Choose your phone brand and model to request a HomeFix Mobile repair.">
+  <title>Phone Selection — HomeFix Mobile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="js/device-brands.js" defer></script>
+  <script src="js/pages.js" defer></script>
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <div class="topline">Bhagalpur's trusted doorstep phone care <span aria-hidden="true">·</span> <a href="tel:+916202128791">Call 6202128791</a></div>
+  <header id="siteHeader"></header>
+  <main class="page-shell wrap" data-page="phones">
+    <div class="page-intro"><span class="eyebrow">Your make, our expertise</span><h1>Choose your phone brand</h1><p>Select a brand to see the models available for repair.</p></div>
+    <div class="toolbar"><label class="search-field"><span aria-hidden="true">⌕</span><input id="phoneSearch" type="search" placeholder="Search phone brands" aria-label="Search phone brands"></label></div>
+    <section class="brand-grid page-brand-grid" id="phoneBrandGrid" aria-label="Phone brands"></section>
+    <p class="empty-state" id="phoneBrandStatus" role="status" aria-live="polite">Loading available brands…</p>
+    <p class="empty-state" id="phoneEmpty" hidden>No brands match your search.</p>
+    <p class="small-copy">Don’t see your device? <a href="contact-us.html">Contact us</a> and we’ll help identify it.</p>
+  </main>
+  <footer id="siteFooter"></footer>
+</body>
+</html>

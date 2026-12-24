@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="Verify a HomeFix Mobile digital repair warranty.">
+  <title>Digital Warranty — HomeFix Mobile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="js/device-brands.js" defer></script>
+  <script src="js/pages.js" defer></script>
+  <script src="js/warranty.js" defer></script>
+</head>
+<body>
+  <div class="topline">Bhagalpur's trusted doorstep phone care <span aria-hidden="true">·</span> <a href="tel:+916202128791">Call 6202128791</a></div>
+  <header id="siteHeader"></header>
+  <main class="page-shell wrap narrow-shell" data-page="warranty">
+    <div class="page-intro"><span class="eyebrow">Digital service record</span><h1>Repair warranty</h1><p>Verify this certificate directly with HomeFix Mobile.</p></div>
+    <p id="warrantyNotice" class="notice" role="status" aria-live="polite">Checking certificate…</p>
+    <section id="warrantyCard" class="page-card warranty-card" hidden>
+      <div class="confirmation-heading"><div><span class="eyebrow">Certificate number</span><h2 id="warrantyCertificate"></h2></div><span class="repair-status">Valid</span></div>
+      <p>This digital certificate is verified against the HomeFix Mobile service record.</p>
+      <dl id="warrantyDetails" class="confirmation-details"></dl>
+      <p class="booking-fee-notice"><strong>Warranty condition:</strong> The warranty is void if opened by unauthorized technicians or if physically damaged.</p>
+      <div class="confirmation-actions"><a class="button outline" href="dashboard.html">My account</a><button id="downloadWarranty" class="button outline" type="button">Download warranty form</button><button id="printWarranty" class="button" type="button">Print / Save PDF</button></div>
+    </section>
+  </main>
+  <footer id="siteFooter"></footer>
+</body>
+</html>

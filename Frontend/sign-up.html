@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="Create a HomeFix Mobile account.">
+  <title>Sign Up — HomeFix Mobile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="js/device-brands.js" defer></script>
+  <script src="js/pages.js" defer></script>
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <div class="topline">Bhagalpur's trusted doorstep phone care <span aria-hidden="true">·</span> <a href="tel:+916202128791">Call 6202128791</a></div>
+  <header id="siteHeader"></header>
+  <main class="page-shell wrap narrow-shell" data-page="signup">
+    <section class="page-card auth-card">
+      <span class="eyebrow">Join the HomeFix family</span>
+      <h1>Create your account</h1>
+      <p>Save your details and follow every repair from one secure dashboard.</p>
+      <form id="signupForm" class="page-form">
+        <div class="field full"><label for="signupName">Full name</label><input id="signupName" name="name" required maxlength="80" autocomplete="name"></div>
+        <div class="field full"><label for="signupPhone">Phone number</label><input id="signupPhone" name="phone" type="tel" required pattern="[0-9\x2B\x28\x29\x20\x2D]{10,20}" autocomplete="tel" placeholder="10-digit number"></div>
+        <div class="field full"><label for="signupEmail">Email address <span class="label-optional">(optional)</span></label><input id="signupEmail" name="email" type="email" autocomplete="email"></div>
+        <div class="field full"><label for="signupPassword">Password</label><input id="signupPassword" name="password" type="password" required minlength="8" maxlength="72" autocomplete="new-password" aria-describedby="passwordHelp"><small id="passwordHelp" class="small-copy">Use at least 8 characters.</small></div>
+        <div class="field full"><button class="button" type="submit">Create account</button><p class="notice" data-form-notice role="status" aria-live="polite"></p></div>
+      </form>
+      <div class="auth-divider"><span>or sign up with</span></div>
+      <div id="googleSignIn" class="google-signin" aria-label="Sign up with Google"></div>
+      <p id="googleNotice" class="notice" role="status" aria-live="polite"></p>
+      <p class="small-copy">Already registered? <a href="login.html">Sign in</a></p>
+    </section>
+  </main>
+  <footer id="siteFooter"></footer>
+</body>
+</html>
