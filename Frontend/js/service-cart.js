@@ -222,9 +222,8 @@
     authChoices.hidden = true;
     noticeNode.textContent = "Checking your account…";
     try {
-      const response = await fetch("/api/auth/me", {
+      const response = await window.hfmFetch("/api/auth/me", {
         cache: "no-store",
-        credentials: "same-origin"
       });
       if (selectedServices.some(item => !items.has(itemKey(item)))) return;
       const destination = bookingUrl(selectedServices);

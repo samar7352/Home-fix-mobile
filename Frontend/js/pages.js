@@ -298,7 +298,7 @@
           lookupController = controller;
           try {
             const query = new URLSearchParams({ brand, model, issue });
-            const response = await fetch(`/api/services?${query}`, { signal: controller.signal });
+            const response = await window.hfmFetch(`/api/services?${query}`, { signal: controller.signal });
             const result = await response.json();
             if (!response.ok) throw new Error(result.message || "Service details could not be loaded.");
             const service = result.service;
@@ -357,7 +357,7 @@
         issueSelect.disabled = Boolean(requestedIssues.length);
 
         // Merge admin-created catalog brands, models, and issue types into the booking selectors.
-        fetch("/api/services/options")
+        window.hfmFetch("/api/services/options")
           .then(async response => {
             const result = await response.json();
             if (!response.ok) throw new Error(result.message || "Repair service choices could not be loaded.");
@@ -435,7 +435,7 @@
           updateQualityVisibility();
         });
         updateQualityVisibility();
-        fetch("/api/warranty-options")
+        window.hfmFetch("/api/warranty-options")
           .then(async response => {
             if (!response.headers.get("content-type")?.includes("application/json")) {
               throw new Error("Warranty settings could not be loaded. Please open this page through the HomeFix Mobile server.");
@@ -454,7 +454,7 @@
               : error.message;
           });
       }
-      accountState = fetch("/api/auth/me")
+      accountState = window.hfmFetch("/api/auth/me")
         .then(async response => {
           if (response.status === 401) return null;
           if (!response.ok) throw new Error("Could not verify your account. Please refresh and try again.");
@@ -499,7 +499,7 @@
         }
         values.warrantyQuality = values.screenQuality || "";
         const endpoint = signedIn ? "/api/account/repairs" : "/api/repairs";
-        const response = await fetch(endpoint, {
+        const response = await window.hfmFetch(endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(values)
@@ -552,7 +552,7 @@
       empty.hidden = !availableBrands.length || visible.length > 0;
     };
     search.addEventListener("input", renderBrands);
-    fetch("/api/devices")
+    window.hfmFetch("/api/devices")
       .then(async response => {
         const result = await response.json();
         if (!response.ok) throw new Error(result.message || "Phone brands could not be loaded.");
@@ -657,7 +657,7 @@
         status.hidden = !fallbackModels.length;
       };
       search.addEventListener("input", renderModels);
-      fetch(`/api/devices/${encodeURIComponent(brand)}`)
+      window.hfmFetch(`/api/devices/${encodeURIComponent(brand)}`)
         .then(async response => {
           const result = await response.json();
           if (!response.ok) throw new Error(result.message || "Models could not be loaded.");
@@ -741,7 +741,7 @@
       const result = document.getElementById("trackingResult");
       result.replaceChildren();
       try {
-        const response = await fetch(`/api/repairs/${encodeURIComponent(reference)}/lookup`, {
+        const response = await window.hfmFetch(`/api/repairs/${encodeURIComponent(reference)}/lookup`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ phone })
@@ -860,7 +860,7 @@
       const submit = form.querySelector('button[type="submit"]');
       submit.disabled = true;
       try {
-        const response = await fetch("/api/contact-messages", {
+        const response = await window.hfmFetch("/api/contact-messages", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(Object.fromEntries(new FormData(form).entries()))
@@ -885,7 +885,7 @@
       event.preventDefault();
       const form = event.currentTarget;
       const values = Object.fromEntries(new FormData(form).entries());
-      fetch("/api/auth/signup", {
+      window.hfmFetch("/api/auth/signup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(values)
@@ -905,7 +905,7 @@
       event.preventDefault();
       const form = event.currentTarget;
       const values = Object.fromEntries(new FormData(form).entries());
-      fetch("/api/auth/login", {
+      window.hfmFetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(values)
@@ -947,7 +947,7 @@
         setNotice(forgotForm, "");
         const identifier = new FormData(forgotForm).get("identifier").toString();
         try {
-          const response = await fetch("/api/auth/forgot-password", {
+          const response = await window.hfmFetch("/api/auth/forgot-password", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ identifier })
@@ -972,7 +972,7 @@
         const values = Object.fromEntries(new FormData(resetForm).entries());
         values.identifier = document.getElementById("resetIdentifier").value;
         try {
-          const response = await fetch("/api/auth/reset-password", {
+          const response = await window.hfmFetch("/api/auth/reset-password", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(values)
@@ -998,7 +998,7 @@
     const divider = document.querySelector(".auth-divider");
     const configureGoogle = async () => {
       try {
-        const response = await fetch("/api/auth/config");
+        const response = await window.hfmFetch("/api/auth/config");
         const config = await response.json();
         if (!response.ok) throw new Error(config.message || "Could not load Google sign-in settings.");
         if (!config.googleClientId) {
@@ -1015,7 +1015,7 @@
               const notice = document.getElementById("googleNotice");
               notice.textContent = "";
               try {
-                const signInResponse = await fetch("/api/auth/google", {
+                const signInResponse = await window.hfmFetch("/api/auth/google", {
                   method: "POST",
                   headers: { "Content-Type": "application/json" },
                   body: JSON.stringify({ credential })

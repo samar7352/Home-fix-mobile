@@ -25,7 +25,7 @@ async function loadConfirmation(phone) {
   notice.textContent = "Loading your booking…";
   card.hidden = true;
   try {
-    const response = await fetch(`/api/repairs/${encodeURIComponent(reference)}/lookup`, {
+    const response = await window.hfmFetch(`/api/repairs/${encodeURIComponent(reference)}/lookup`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ phone })
@@ -151,7 +151,7 @@ payRepairButton.addEventListener("click", async () => {
   payRepairButton.disabled = true;
   paymentNotice.textContent = "";
   try {
-    const orderResponse = await fetch(`/api/repairs/${encodeURIComponent(reference)}/payment/order`, {
+    const orderResponse = await window.hfmFetch(`/api/repairs/${encodeURIComponent(reference)}/payment/order`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ phone: bookingPhone })
@@ -170,7 +170,7 @@ payRepairButton.addEventListener("click", async () => {
       theme: { color: "#234d3d" },
       handler: async payment => {
         try {
-          const response = await fetch(`/api/repairs/${encodeURIComponent(reference)}/payment/verify`, {
+          const response = await window.hfmFetch(`/api/repairs/${encodeURIComponent(reference)}/payment/verify`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ ...payment, phone: bookingPhone })

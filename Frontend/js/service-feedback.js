@@ -11,7 +11,7 @@ form.addEventListener("submit", async event => {
   notice.textContent = "";
   try {
     const values = Object.fromEntries(new FormData(form).entries());
-    const response = await fetch(`/api/repairs/${encodeURIComponent(reference)}/feedback`, {
+    const response = await window.hfmFetch(`/api/repairs/${encodeURIComponent(reference)}/feedback`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ...values, rating: Number(values.rating), token })

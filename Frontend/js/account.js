@@ -6,7 +6,7 @@ const setFormNotice = (form, message) => {
 };
 
 async function requestJson(url, options = {}) {
-  const response = await fetch(url, options);
+  const response = await window.hfmFetch(url, options);
   const result = response.status === 204 ? {} : await response.json();
   if (!response.ok) {
     if (response.status === 401) location.replace("login.html");

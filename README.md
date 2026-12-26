@@ -5,7 +5,7 @@
 1. Install Node.js 20 or newer and run `npm install`.
 2. Copy `.env.example` to `.env`.
 3. Configure `MONGODB_URI`, a private `SESSION_SECRET` of at least 32 characters, and the Clerk `CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` from your Clerk Dashboard.
-4. Set `PUBLIC_BASE_URL` to the canonical public URL of the site. Configure provider settings below to enable online payments and SMS follow-ups.
+4. Set `NEXT_PUBLIC_API_URL` to the backend's public URL (for example, the Render service URL) and `PUBLIC_BASE_URL` to the canonical public URL of the site. Configure provider settings below to enable online payments and SMS follow-ups.
 5. Run `npm start` and open `http://localhost:3000`. Do not open the HTML files directly from disk.
 
 Keep `.env` private. The website and its API share the same origin; accounts, bookings, contact messages, service prices, recovery challenges, and uploaded image data are stored in MongoDB. On startup, the terminal prints the connected database name. Password sign-ups are stored in the `users` collection in that database, so verify MongoDB Compass or Atlas is showing the same database named in the startup message.

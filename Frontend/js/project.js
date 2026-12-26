@@ -3,7 +3,7 @@
     const node = document.getElementById(id);
     if (node) node.textContent = value || '';
   };
-  fetch('/api/portfolio')
+  window.hfmFetch('/api/portfolio')
     .then(async response => {
       const result = await response.json();
       if (!response.ok) throw new Error(result.message || 'The project could not be loaded.');

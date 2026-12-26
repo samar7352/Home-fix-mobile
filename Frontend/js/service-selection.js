@@ -198,7 +198,7 @@
 
     try {
       const query = new URLSearchParams({ brand, model });
-      const response = await fetch(`/api/services/catalog?${query}`, {
+      const response = await window.hfmFetch(`/api/services/catalog?${query}`, {
         cache: "no-store",
         signal: controller.signal
       });

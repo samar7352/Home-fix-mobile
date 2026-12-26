@@ -30,7 +30,7 @@
     return /^[a-zA-Z0-9._/?=&%-]+$/.test(value) && !value.startsWith('//') && !value.includes('..') ? value : '';
   };
 
-  fetch('/api/portfolio')
+  window.hfmFetch('/api/portfolio')
     .then(async response => {
       const result = await response.json();
       if (!response.ok) throw new Error(result.message || 'The profile could not be loaded.');

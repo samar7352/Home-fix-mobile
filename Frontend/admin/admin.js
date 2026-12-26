@@ -22,6 +22,7 @@
   let catalogDirectory = [];
   let dashboardData = null;
   let currentSection = "overview";
+  document.querySelector(".catalog-export-button").href = window.hfmApiUrl("/api/admin/services/export");
 
   const money = value => new Intl.NumberFormat("en-IN", {
     style: "currency",
@@ -41,8 +42,8 @@
     if (!token) {
       throw new Error("Your Clerk session has expired. Please sign in again.");
     }
-    const response = await fetch(url, {
-      credentials: "same-origin",
+    const response = await window.hfmFetch(url, {
+      credentials: "include",
       ...fetchOptions,
       headers: {
         ...(options.body && !(options.body instanceof FormData) ? { "Content-Type": "application/json" } : {}),

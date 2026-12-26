@@ -17,7 +17,7 @@ function addWarrantyDetail(list, label, value) {
 
 async function loadWarranty() {
   try {
-    const response = await fetch(`/api/warranties/${encodeURIComponent(certificateId)}`);
+    const response = await window.hfmFetch(`/api/warranties/${encodeURIComponent(certificateId)}`);
     const result = await response.json();
     if (!response.ok) throw new Error(result.message || "This warranty could not be verified.");
     warrantyRecord = result.warranty;

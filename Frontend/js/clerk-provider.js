@@ -15,7 +15,7 @@
   }
 
   async function initializeClerk() {
-    const response = await fetch('/api/auth/config', { credentials: 'same-origin' });
+    const response = await window.hfmFetch('/api/auth/config');
     const config = await response.json();
     if (!response.ok) {
       throw new Error(config.message || 'Clerk configuration could not be loaded.');

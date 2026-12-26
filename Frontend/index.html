@@ -175,6 +175,7 @@
   </div></dialog>
   <dialog id="cancelDialog"><div class="dialog-inner"><div class="dialog-head"><div><span class="eyebrow">Manage your booking</span><h2 id="cancelTitle">Cancel a booking</h2><p>Enter the reference number and contact number used for your booking.</p></div><button class="icon-button" data-close aria-label="Close dialog">×</button></div><form id="cancelForm"><div class="form-grid"><div class="field full"><label for="cancelRef">Booking / order reference</label><input id="cancelRef" required placeholder="e.g. HF-12345"></div><div class="field full"><label for="cancelPhone">Contact phone number</label><input id="cancelPhone" type="tel" required pattern="[0-9\x2B\x28\x29\x20\x2D]{10,15}" placeholder="10-digit number"></div></div><div class="dialog-actions"><button class="button outline" type="button" data-close>Keep booking</button><button class="button">Request cancellation</button></div><p class="notice" id="cancelNotice" role="status"></p></form></div></dialog>
   <dialog id="infoDialog"><div class="dialog-inner"><div class="dialog-head"><div><span class="eyebrow">HomeFix Mobile</span><h2 id="infoTitle">Information</h2></div><button class="icon-button" data-close aria-label="Close dialog">×</button></div><p id="infoCopy" class="info-copy"></p></div></dialog>
+  <script src="/js/api-config.js" defer></script>
   <script src="js/device-brands.js" defer></script>
   <script src="js/pages.js" defer></script>
   <script src="js/site.js" defer></script>

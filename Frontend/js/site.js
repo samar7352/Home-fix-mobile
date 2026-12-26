@@ -59,7 +59,7 @@ if (document.getElementById("brandGrid")) {
       const time = index % 2 === 0 ? "10 am–1 pm" : "2 pm–5 pm";
       bookingSlots[index + 1].textContent = `${bookingDateFormatter.format(date)}, ${time}`;
     });
-  fetch("/api/devices")
+  window.hfmFetch("/api/devices")
     .then(async response => {
       const result = await response.json();
       if (!response.ok) throw new Error(result.message || "Phone brands could not be loaded.");
@@ -173,7 +173,7 @@ if (document.getElementById("brandGrid")) {
       chatMessages.append(reply);
       chatMessages.scrollTop = chatMessages.scrollHeight;
       try {
-        const response = await fetch("/api/chat", {
+        const response = await window.hfmFetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ messages: chatHistory.slice(-3) })
