@@ -1,5 +1,6 @@
 // Start the website and its account API on one local server.
 require('dotenv').config();
+const fs = require('fs');
 const path = require('path');
 const express = require('express');
 const cookieParser = require('cookie-parser');
@@ -14,6 +15,8 @@ const chatRoutes = require('./routes/chat');
 
 const app = express();
 const port = process.env.PORT || 3000;
+const frontendDirectory = path.join(__dirname, '..', 'Frontend');
+const apiConfigScript = fs.readFileSync(path.join(frontendDirectory, 'js', 'api-config.js'), 'utf8');
 
 // Log each request, its response status, and how long it took.
 app.use(morgan('dev'));
@@ -45,8 +48,7 @@ app.get('/js/api-config.js', (_req, res) => {
     apiBaseUrl = parsedApiUrl.origin;
   }
   res.type('application/javascript').send(
-    `window.hfmApiUrl = path => new URL(path, ${JSON.stringify(apiBaseUrl)} || window.location.origin).toString();` +
-    'window.hfmFetch = (path, options = {}) => fetch(window.hfmApiUrl(path), { credentials: "include", ...options });'
+    `window.__HFM_API_BASE_URL__ = ${JSON.stringify(apiBaseUrl)};\n${apiConfigScript}`
   );
 });
 
@@ -59,7 +61,6 @@ app.use(['/server.js', '/db.js', '/user.js', '/asset.js', '/about-content.js', '
 });
 
 // Serve the frontend, shared stylesheet, frontend assets, and catalog uploads.
-const frontendDirectory = path.join(__dirname, '..', 'Frontend');
 const stylesheetDirectory = path.join(__dirname, '..', 'css');
 const catalogUploadDirectory = path.join(__dirname, 'uploads');
 const catalogAssetDirectory = path.join(frontendDirectory, 'assets', 'catalog');
