@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const http = require('node:http');
 const path = require('node:path');
+const vm = require('node:vm');
 const sharp = require('sharp');
 const User = require('./user');
 const Asset = require('./asset');
@@ -275,6 +276,44 @@ test('Express serves catalog assets at the new path and keeps previous catalog U
 
   assert.equal(await getStatus(`/assets/catalog/${encodeURIComponent(filename)}`), 200);
   assert.equal(await getStatus(`/uploads/catalog/${encodeURIComponent(filename)}`), 200);
+});
+
+test('frontend API config routes requests through the configured backend URL', async t => {
+  const previousApiUrl = process.env.NEXT_PUBLIC_API_URL;
+  process.env.NEXT_PUBLIC_API_URL = 'https://backend.example.test/';
+  t.after(() => {
+    if (previousApiUrl === undefined) {
+      delete process.env.NEXT_PUBLIC_API_URL;
+    } else {
+      process.env.NEXT_PUBLIC_API_URL = previousApiUrl;
+    }
+  });
+
+  const server = app.listen(0, '127.0.0.1');
+  t.after(() => new Promise(resolve => server.close(resolve)));
+  await new Promise(resolve => server.once('listening', resolve));
+  const { port } = server.address();
+  const script = await new Promise((resolve, reject) => {
+    http.get({ hostname: '127.0.0.1', port, path: '/js/api-config.js' }, response => {
+      let body = '';
+      response.setEncoding('utf8');
+      response.on('data', chunk => { body += chunk; });
+      response.on('end', () => resolve(body));
+    }).on('error', reject);
+  });
+
+  const apiWindow = { location: { origin: 'https://frontend.example.test' } };
+  let fetchCall;
+  vm.runInNewContext(script, {
+    window: apiWindow,
+    URL,
+    fetch: (url, options) => { fetchCall = { url, options }; }
+  });
+  assert.equal(apiWindow.hfmApiUrl('/api/repairs'), 'https://backend.example.test/api/repairs');
+  apiWindow.hfmFetch('/api/login', { method: 'POST' });
+  assert.equal(fetchCall.url, 'https://backend.example.test/api/login');
+  assert.equal(fetchCall.options.credentials, 'include');
+  assert.equal(fetchCall.options.method, 'POST');
 });
 
 test('catalog image uploads reject files that are not valid images', async () => {
