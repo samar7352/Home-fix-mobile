@@ -34,6 +34,22 @@ app.use('/api', chatRoutes);
 app.use('/api', publicRoutes);
 app.use('/api/portfolio', portfolioRoutes.public);
 
+app.get('/js/api-config.js', (_req, res) => {
+  const configuredApiUrl = process.env.NEXT_PUBLIC_API_URL;
+  let apiBaseUrl = '';
+  if (configuredApiUrl) {
+    const parsedApiUrl = new URL(configuredApiUrl);
+    if (!['http:', 'https:'].includes(parsedApiUrl.protocol)) {
+      throw new Error('NEXT_PUBLIC_API_URL must use HTTP or HTTPS.');
+    }
+    apiBaseUrl = parsedApiUrl.origin;
+  }
+  res.type('application/javascript').send(
+    `window.hfmApiUrl = path => new URL(path, ${JSON.stringify(apiBaseUrl)} || window.location.origin).toString();` +
+    'window.hfmFetch = (path, options = {}) => fetch(window.hfmApiUrl(path), { credentials: "include", ...options });'
+  );
+});
+
 // Do not make backend source files or installed packages public.
 app.use(['/routes', '/middleware', '/utils', '/node_modules'], (req, res) => {
   res.status(404).end();
