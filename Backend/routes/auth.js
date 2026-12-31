@@ -54,6 +54,7 @@ function publicUser(user) {
     id: user.id,
     name: user.name,
     phone: user.phone || '',
+    address: user.address || '',
     email: user.email || '',
     profilePhotoUrl: user.profilePhoto ? `/api/account/assets/${user.profilePhoto}` : ''
   };

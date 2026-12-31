@@ -44,6 +44,29 @@ test('Google accounts can be created without a local password or phone', async (
   assert.equal(user.passwordHash, undefined);
 });
 
+test('account delivery addresses are optional and limited to 500 characters', async () => {
+  const user = new User({
+    name: 'HomeFix Customer',
+    phone: '6202128791',
+    passwordHash: 'password-hash',
+    address: 'Bhagalpur'
+  });
+  await user.validate();
+  assert.equal(user.address, 'Bhagalpur');
+
+  const invalidUser = new User({
+    name: 'HomeFix Customer',
+    phone: '6202128791',
+    passwordHash: 'password-hash',
+    address: 'x'.repeat(501)
+  });
+  await assert.rejects(invalidUser.validate(), error => {
+    assert.equal(error.name, 'ValidationError');
+    assert.ok(error.errors.address);
+    return true;
+  });
+});
+
 test('password hashes are not included in normal user queries', () => {
   assert.equal(User.schema.path('passwordHash').options.select, false);
 });
@@ -51,6 +74,7 @@ test('password hashes are not included in normal user queries', () => {
 test('phone numbers are unique and emails are unique when present', () => {
   assert.equal(User.schema.path('phone').options.unique, true);
   assert.equal(User.schema.path('phone').options.sparse, true);
+  assert.equal(User.schema.path('address').options.default, '');
   assert.equal(User.schema.path('email').options.unique, true);
   assert.equal(User.schema.path('email').options.sparse, true);
   assert.equal(User.schema.path('googleId').options.unique, true);
@@ -138,6 +162,7 @@ test('repair issue normalization accepts one or multiple distinct services and r
 
 test('repair issue validation accepts only the supported booking choices', () => {
   assert.equal(validRepairIssues(['Battery Replacement', 'Software Issue']), true);
+  assert.equal(validRepairIssues(['Tempered Glass Replacement', 'Other / Not Sure']), true);
   assert.equal(validRepairIssues(['Temped Glass Replacement', 'Other / not sure']), true);
   assert.equal(validRepairIssues(['Software support']), false);
   assert.equal(validRepairIssues(['Screen & display']), false);
@@ -254,6 +279,41 @@ test('catalog image uploads are cropped to their card ratios and optimized as We
     assert.equal(metadata.width, imagePresets[kind].width);
     assert.equal(metadata.height, imagePresets[kind].height);
   }
+});
+
+test('model-not-listed repair requests require an authenticated account', async t => {
+  const server = app.listen(0, '127.0.0.1');
+  t.after(() => new Promise(resolve => server.close(resolve)));
+  await new Promise(resolve => server.once('listening', resolve));
+  const { port } = server.address();
+  const body = JSON.stringify({
+    name: 'HomeFix Customer',
+    phone: '6202128791',
+    brand: 'Apple',
+    model: 'Unlisted model',
+    issue: 'Screen Replacement',
+    address: 'Bhagalpur',
+    slot: 'Wed, Dec 31, 10 am-1 pm'
+  });
+  const status = await new Promise((resolve, reject) => {
+    const request = http.request({
+      hostname: '127.0.0.1',
+      port,
+      path: '/api/account/model-not-listed',
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Content-Length': Buffer.byteLength(body)
+      }
+    }, response => {
+      response.resume();
+      response.on('end', () => resolve(response.statusCode));
+    });
+    request.on('error', reject);
+    request.end(body);
+  });
+
+  assert.equal(status, 401);
 });
 
 test('Express serves catalog assets at the new path and keeps previous catalog URLs working', async t => {

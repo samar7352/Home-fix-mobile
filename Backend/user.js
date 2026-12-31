@@ -14,6 +14,12 @@ const userSchema = new mongoose.Schema({
     sparse: true,
     trim: true
   },
+  address: {
+    type: String,
+    trim: true,
+    maxlength: [500, 'Address must be 500 characters or fewer.'],
+    default: ''
+  },
   email: {
     type: String,
     lowercase: true,

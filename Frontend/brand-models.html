@@ -11,8 +11,214 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/styles.css">
   <script src="/js/api-config.js" defer></script>
-  <script src="js/device-brands.js" defer></script>
+  <script src="js/device-brands.js"></script>
+  <script>
+    (() => {
+      const brands = window.HFM_DEVICE_BRANDS || [];
+
+      // Categorize Xiaomi-family model names by brand convention and merge only missing entries.
+      // Existing model names remain untouched, including display text and catalog details.
+      const brandModels = {
+        Xiaomi: [
+          "Mi 17 5G",
+          "Mi 10i",
+          "Mi 5",
+          "Mi 8 Lite",
+          "Mi 8 SE",
+          "Mi 8X",
+          "Mi 9 Lite",
+          "Mi 9 SE",
+          "Mi 10",
+          "Mi 10T",
+          "Mi 10T Pro",
+          "Mi 11i",
+          "Mi 11X",
+          "Mi 11 Lite",
+          "Mi 11 Lite NE",
+          "Mi 11T",
+          "Mi 11T Pro",
+          "Mi 11 Ultra",
+          "Xiaomi 12 Lite",
+          "Xiaomi 12 Pro",
+          "Xiaomi 12T 5G",
+          "Xiaomi 13 5G",
+          "Xiaomi 13 Lite",
+          "Xiaomi 13 Pro",
+          "Xiaomi 13T",
+          "Xiaomi 13 Ultra",
+          "Xiaomi 14 Civi",
+          "Mi A1",
+          "Mi A2",
+          "Mi A2 Lite",
+          "Mi A3",
+          "Mi Max",
+          "Mi Max 2",
+          "Mi Max 3",
+          "Mi Mix 2",
+          "Mi Mix 2S",
+          "Mi Mix 3",
+          "Mi Play",
+          "Mi 6X"
+        ],
+        Redmi: [
+          "Redmi 15A",
+          "Redmi A7 Pro",
+          "Redmi 10 Prime",
+          "Redmi 10",
+          "Redmi 11 Prime",
+          "Redmi 12C",
+          "Redmi 10C",
+          "Redmi 14C",
+          "Redmi 13C",
+          "Redmi 12 5G",
+          "Redmi 3s",
+          "Redmi 4",
+          "Redmi 4A",
+          "Redmi 5",
+          "Redmi 5A",
+          "Redmi 6",
+          "Redmi 6A",
+          "Redmi 6 Pro",
+          "Redmi 7",
+          "Redmi 7A",
+          "Redmi A1",
+          "Redmi A1+",
+          "Redmi A2",
+          "Redmi A3",
+          "Redmi A5",
+          "Redmi Go",
+          "Redmi Y1",
+          "Redmi Y1 Lite",
+          "Redmi Y2",
+          "Redmi Y3",
+          "Redmi S2",
+          "Redmi Note 10",
+          "Redmi Note 10S",
+          "Redmi Note 10 Pro",
+          "Redmi Note 11",
+          "Redmi Note 11S",
+          "Redmi Note 12 4G",
+          "Redmi Note 12 5G",
+          "Redmi Note 12 Pro",
+          "Redmi Note 12 Pro 5G",
+          "Redmi Note 13 4G",
+          "Redmi Note 13 5G",
+          "Redmi Note 13 Pro 4G",
+          "Redmi Note 13 Pro 5G",
+          "Redmi Note 13 Pro+",
+          "Redmi Note 14",
+          "Redmi Note 14 Pro 4G",
+          "Redmi Note 14 Pro+",
+          "Redmi Note 15 4G",
+          "Redmi Note 15 5G",
+          "Redmi Note 15 Pro 4G",
+          "Redmi Note 15 Pro 5G",
+          "Redmi Note 15 Pro+",
+          "Redmi K20",
+          "Redmi K20 Pro",
+          "Redmi K40",
+          "Redmi K50",
+          "Redmi K50i",
+          "Redmi Turbo 4",
+          "Redmi 8",
+          "Redmi 8A",
+          "Redmi 8A Dual",
+          "Redmi 9A",
+          "Redmi 9C",
+          "Redmi 9i",
+          "Redmi 9",
+          "Redmi 9 Prime",
+          "Redmi 9 Power",
+          "Redmi Note 7",
+          "Redmi Note 7S",
+          "Redmi Note 10T 5G",
+          "Redmi Note 11T 5G",
+          "Redmi Note 6 Pro",
+          "Redmi Note 9 Pro",
+          "Redmi Note 8 Pro",
+          "Redmi Note 8",
+          "Redmi Note 9",
+          "Redmi Note 4X",
+          "Redmi Note 3",
+          "Redmi Note 9T",
+          "Redmi Note 10T (With Frame)",
+          "Redmi Note 5",
+          "Redmi Note 5 Pro",
+          "Redmi 15 5G",
+          "Redmi 15 4G",
+          "Redmi 15C"
+        ],
+        POCO: [
+          "POCO C85", "POCO M8X", "POCO M4", "POCO M5", "POCO C55", "POCO C75",
+          "POCO C65", "POCO X3", "POCO F1", "POCO C61", "POCO C71",
+          "POCO M6 Pro 5G", "POCO X2", "POCO X3 GT", "POCO X7 Pro",
+          "POCO F2", "POCO F3 GT"
+        ],
+        Realme: [
+          "Realme C1", "Realme C2", "Realme C3", "Realme C11", "Realme C11 (2021)",
+          "Realme C20", "Realme C21", "Realme C21Y", "Realme C25Y", "Realme C30",
+          "Realme C30s", "Realme C31", "Realme C33", "Realme C35", "Realme C51",
+          "Realme C53", "Realme C55", "Realme C61", "Realme C63", "Realme C65",
+          "Realme C71 4G", "Realme C71 5G", "Realme C72 5G", "Realme C83",
+          "Realme C85", "Realme C85 Pro", "Realme 1 (ONE)", "Realme 2",
+          "Realme 2 Pro", "Realme 3 Pro", "Realme 5", "Realme 5 Pro", "Realme 6",
+          "Realme 6 Pro", "Realme 7 (New)", "Realme 8 5G", "Realme 8i",
+          "Realme 9i 5G", "Realme 9 Pro", "Realme 10 Pro", "Realme 12+",
+          "Realme 13 Pro+", "Realme 14 Pro", "Realme 14 Pro+", "Realme 15",
+          "Realme 15 Pro", "Realme 15T", "Realme 15X", "Narzo 50 5G",
+          "Narzo N53", "Narzo N63", "Realme P1", "Realme P4", "Realme P4X",
+          "Realme X", "Realme X2 Pro", "Realme X3", "Realme X50", "Realme U1",
+          "Realme V30", "Realme GT 2 Pro"
+        ],
+        Oppo: [
+          "OPPO A3s", "OPPO A3X", "OPPO A5", "OPPO A5s", "OPPO A7", "OPPO A7N",
+          "OPPO A9", "OPPO A11X", "OPPO A12", "OPPO A16", "OPPO A33", "OPPO A33F",
+          "OPPO A35", "OPPO A37", "OPPO A37F", "OPPO A52", "OPPO A53", "OPPO A53s",
+          "OPPO A57", "OPPO A59", "OPPO A71", "OPPO A74 5G", "OPPO A76",
+          "OPPO A83", "OPPO A1K", "OPPO F1", "OPPO F1F", "OPPO F1s",
+          "OPPO F1 Plus", "OPPO F3", "OPPO F3 Plus", "OPPO F5", "OPPO F7",
+          "OPPO F7 Youth", "OPPO F9", "OPPO F9 Pro", "OPPO F11", "OPPO F11 Pro",
+          "OPPO F15", "OPPO F17 Pro", "OPPO F19", "OPPO F21 Pro 5G",
+          "OPPO F25 Pro", "OPPO F27", "OPPO F29 5G", "OPPO F29 Pro",
+          "OPPO F31", "OPPO F31 Pro+", "OPPO Reno", "Reno 2", "Reno 2Z",
+          "Reno 3", "Reno 3 Pro", "Reno 5 Pro", "Reno 7 Pro", "Reno 8T",
+          "Reno 10", "Reno 10x Zoom", "Reno 12", "Reno 12 Pro", "Reno 13",
+          "Reno 13 Pro", "Reno 15 Pro", "OPPO K3", "OPPO K13 Turbo"
+        ],
+        OnePlus: [
+          "Nord CE 2 Lite", "Nord CE 3", "Nord CE 3 Lite", "Nord CE 4",
+          "Nord CE 4 Lite", "Nord CE 5", "Nord N10", "Nord N200", "OnePlus 10R"
+        ]
+      };
+
+      Object.entries(brandModels).forEach(([brandName, models]) => {
+        let brand = brands.find(item => item.name.toLowerCase() === brandName.toLowerCase());
+        if (!brand) {
+          brand = { name: brandName, symbol: brandName.charAt(0).toUpperCase(), models: [] };
+          brands.push(brand);
+        }
+        if (!Array.isArray(brand.models)) brand.models = [];
+
+        // Normalize spacing, case, and common brand prefixes so existing catalog
+        // variants such as "Reno13" and "Reno 13" are not added twice.
+        const normalizeModelName = model => model
+          .trim()
+          .toLowerCase()
+          .replace(/^(poco|realme|oppo|oneplus)\s*/i, "")
+          .replace(/[^a-z0-9]/g, "");
+        const existingNames = new Set(brand.models.map(normalizeModelName));
+        models.forEach(model => {
+          const normalizedName = normalizeModelName(model);
+          if (!existingNames.has(normalizedName)) {
+            brand.models.push(model);
+            existingNames.add(normalizedName);
+          }
+        });
+      });
+    })();
+  </script>
   <script src="js/pages.js" defer></script>
+  <script src="js/other-device-repair.js" defer></script>
   <script src="js/site.js" defer></script>
 </head>
 <body>
@@ -22,6 +228,74 @@
     <a class="device-back-link" href="phone-selection.html">← All phone brands</a>
     <div class="page-intro"><span class="eyebrow">Your make, our expertise</span><h1 id="deviceBrandTitle">Phone models</h1><p id="deviceBrandDescription">Choose your model to request a repair.</p></div>
     <div class="toolbar"><label class="search-field"><span aria-hidden="true">⌕</span><input id="deviceModelSearch" type="search" placeholder="Search models" aria-label="Search phone models"></label></div>
+    <button id="modelNotListedToggle" class="button model-not-listed-toggle" type="button" aria-expanded="false" aria-controls="otherDeviceRepair">Model Not Listed +</button>
+    <div id="otherDeviceRepair" class="contact-layout model-not-listed-panel" hidden>
+      <section class="page-card form-card">
+        <div class="model-not-listed-heading">
+          <div><span class="eyebrow">Need help finding your model?</span><h2>Request a repair</h2></div>
+          <button id="modelNotListedClose" class="button outline small" type="button" aria-label="Close repair request form">Close</button>
+        </div>
+        <form id="otherDeviceRepairForm" class="page-form">
+          <div class="field">
+            <label for="otherRepairName">Full Name</label>
+            <input id="otherRepairName" name="name" required maxlength="80" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="otherRepairPhone">Phone Number</label>
+            <input id="otherRepairPhone" name="phone" type="tel" required pattern="[0-9\x2B\x28\x29\x20\x2D]{10,20}" autocomplete="tel" inputmode="tel" placeholder="10-digit number">
+          </div>
+          <div class="field">
+            <label for="otherRepairBrand">Brand Name</label>
+            <input id="otherRepairBrand" name="brand" required maxlength="60" autocomplete="organization-title">
+          </div>
+          <div class="field">
+            <label for="otherRepairModel">Model Number</label>
+            <input id="otherRepairModel" name="model" required maxlength="100" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="otherRepairIssue">Repair Issue</label>
+            <select id="otherRepairIssue" name="issue" required>
+              <option value="">Choose an issue</option>
+              <option>Battery Replacement</option>
+              <option>Screen Replacement</option>
+              <option>Back Glass Replacement</option>
+              <option>Charging Jack</option>
+              <option>Speaker Repair</option>
+              <option>Power Button Repair</option>
+              <option>Tempered Glass Replacement</option>
+              <option>Mic Repair</option>
+              <option>Other / Not Sure</option>
+              <option>Software Issue</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="otherRepairSlot">Preferred Visit Time</label>
+            <select id="otherRepairSlot" name="slot" required>
+              <option value="">Choose a time</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="otherRepairAddress">Delivery Address</label>
+            <textarea id="otherRepairAddress" name="address" required maxlength="500" rows="3" autocomplete="street-address" placeholder="Area, landmark and address"></textarea>
+          </div>
+          <div class="field full">
+            <label class="check-row"><input name="consent" type="checkbox" required><span>I understand this is a repair request and the visit must be confirmed by the team.</span></label>
+            <button class="button" type="submit">Request a repair</button>
+            <p class="notice" data-form-notice role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </section>
+      <aside class="page-card contact-info">
+        <span class="eyebrow">What happens next?</span>
+        <h2>We’ll follow up</h2>
+        <ol class="steps-list">
+          <li>We receive your repair request.</li>
+          <li>Our team confirms service availability and estimate.</li>
+          <li>The technician visits at the agreed time.</li>
+        </ol>
+        <p class="small-copy">Your request is securely stored and our service team will contact you to confirm the appointment.</p>
+      </aside>
+    </div>
     <section class="phone-model-grid" id="deviceModelGrid" aria-label="Available phone models" aria-live="polite"></section>
     <p class="empty-state" id="deviceModelStatus" role="status" aria-live="polite">Loading available models…</p>
     <p class="empty-state" id="deviceModelEmpty" hidden>No models match your search.</p>

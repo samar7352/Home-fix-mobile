@@ -20,6 +20,7 @@ function renderUser(user) {
   document.getElementById("accountName").value = user.name || "";
   document.getElementById("accountPhone").value = user.phone || "";
   document.getElementById("accountEmail").value = user.email || "";
+  document.getElementById("accountAddress").value = user.address || "";
   document.getElementById("profileInitial").textContent = (user.name || "H").trim().charAt(0).toUpperCase();
 
   const avatar = document.getElementById("profileAvatar");

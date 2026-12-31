@@ -21,6 +21,8 @@ const allowedRepairIssues = new Set([
   'Charging Jack',
   'Speaker Repair',
   'Power Button Repair',
+  'Tempered Glass Replacement',
+  'Other / Not Sure',
   'Temped Glass Replacement',
   'Mic Repair',
   'Software Issue',

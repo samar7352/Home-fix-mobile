@@ -106,30 +106,37 @@
     return [formatSlot(today, "10 am–1 pm"), formatSlot(today, "2 pm–5 pm"), formatSlot(tomorrow, "10 am–1 pm"), formatSlot(tomorrow, "2 pm–5 pm")];
   };
   const page = document.querySelector("[data-page]")?.dataset.page;
-  const postAuthDestination = () => {
-    const requested = new URLSearchParams(location.search).get("returnTo");
-    if (!requested) return "dashboard.html";
+  const validPostAuthTarget = (requested, allowedPath) => {
+    if (!requested) return null;
     try {
       const target = new URL(requested, location.origin);
-      if (target.origin !== location.origin || target.pathname !== "/service-booking.html") {
-        return "dashboard.html";
-      }
+      if (target.origin !== location.origin || target.pathname !== allowedPath) return null;
       return `${target.pathname.slice(1)}${target.search}${target.hash}`;
     } catch (error) {
       console.error("Could not read the post-authentication destination:", error);
-      return "dashboard.html";
+      return null;
     }
   };
+  const postAuthDestination = () => {
+    const params = new URLSearchParams(location.search);
+    const requestedRedirect = params.get("redirect");
+    const requestedReturn = params.get("returnTo");
+    return validPostAuthTarget(requestedRedirect, "/brand-models.html")
+      || validPostAuthTarget(requestedReturn, "/service-booking.html")
+      || "dashboard.html";
+  };
   const preservePostAuthDestination = pageName => {
-    const requested = new URLSearchParams(location.search).get("returnTo");
+    const params = new URLSearchParams(location.search);
+    const destinations = [
+      ["redirect", params.get("redirect"), "/brand-models.html"],
+      ["returnTo", params.get("returnTo"), "/service-booking.html"]
+    ];
+    const destination = destinations.find(([, requested, allowedPath]) =>
+      validPostAuthTarget(requested, allowedPath)
+    );
     const link = document.querySelector(`.auth-card a[href="${pageName}"]`);
-    if (requested && link) try {
-      const target = new URL(requested, location.origin);
-      if (target.origin === location.origin && target.pathname === "/service-booking.html") {
-        link.href = `${pageName}?${new URLSearchParams({ returnTo: requested })}`;
-      }
-    } catch (error) {
-      console.error("Could not preserve the post-authentication destination:", error);
+    if (destination && link) {
+      link.href = `${pageName}?${new URLSearchParams({ [destination[0]]: destination[1] })}`;
     }
   };
 
@@ -595,99 +602,108 @@
     const grid = document.getElementById("deviceModelGrid");
     const status = document.getElementById("deviceModelStatus");
     const empty = document.getElementById("deviceModelEmpty");
-    let models = [];
-    title.textContent = brand || "Phone models";
-    description.textContent = brand ? `Available ${brand} models for doorstep repair.` : "Choose a brand to browse available models.";
-    if (!brand || brand.length > 60) {
-      status.textContent = "Choose a valid brand from the phone selection page.";
+    if (brand.toLowerCase() === "other") {
+      title.textContent = "Other";
+      description.textContent = "Tell us about your device and the repair you need.";
+      document.querySelector(".toolbar").hidden = true;
+      grid.hidden = true;
+      status.hidden = true;
+      empty.hidden = true;
     } else {
-      document.title = `${brand} Models — HomeFix Mobile`;
-      const renderModels = () => {
-        const query = search.value.trim().toLowerCase();
-        const visibleModels = models.filter(model => `${model.name} ${model.details}`.toLowerCase().includes(query));
-        grid.replaceChildren();
-        visibleModels.forEach(model => {
-          const card = document.createElement("article");
-          card.className = "phone-model-card";
-          const visual = document.createElement("div");
-          visual.className = "phone-model-visual";
-          if (model.image && (/^https?:\/\//i.test(model.image) || (model.image.startsWith("/") && !model.image.startsWith("//")))) {
-            const image = document.createElement("img");
-            image.src = model.image;
-            image.alt = `${brand} ${model.name}`;
-            image.loading = "lazy";
-            image.addEventListener("error", () => {
-              image.hidden = true;
+      let models = [];
+      title.textContent = brand || "Phone models";
+      description.textContent = brand ? `Available ${brand} models for doorstep repair.` : "Choose a brand to browse available models.";
+      if (!brand || brand.length > 60) {
+        status.textContent = "Choose a valid brand from the phone selection page.";
+      } else {
+        document.title = `${brand} Models — HomeFix Mobile`;
+        const renderModels = () => {
+          const query = search.value.trim().toLowerCase();
+          const visibleModels = models.filter(model => `${model.name} ${model.details}`.toLowerCase().includes(query));
+          grid.replaceChildren();
+          visibleModels.forEach(model => {
+            const card = document.createElement("article");
+            card.className = "phone-model-card";
+            const visual = document.createElement("div");
+            visual.className = "phone-model-visual";
+            if (model.image && (/^https?:\/\//i.test(model.image) || (model.image.startsWith("/") && !model.image.startsWith("//")))) {
+              const image = document.createElement("img");
+              image.src = model.image;
+              image.alt = `${brand} ${model.name}`;
+              image.loading = "lazy";
+              image.addEventListener("error", () => {
+                image.hidden = true;
+                visual.classList.add("image-unavailable");
+              }, { once: true });
+              visual.append(image);
+            } else {
               visual.classList.add("image-unavailable");
-            }, { once: true });
-            visual.append(image);
-          } else {
-            visual.classList.add("image-unavailable");
-          }
-          const copy = document.createElement("div");
-          copy.className = "phone-model-copy";
-          const heading = document.createElement("h2");
-          heading.textContent = model.name;
-          copy.append(heading);
-          if (model.details) {
-            const detail = document.createElement("p");
-            detail.textContent = model.details;
-            copy.append(detail);
-          }
-          const book = document.createElement("a");
-          book.className = "button small";
-          book.href = `service-selection.html?brand=${encodeURIComponent(brand)}&model=${encodeURIComponent(model.name)}`;
-          book.textContent = "Choose a service";
-          copy.append(book);
-          card.append(visual, copy);
-          grid.append(card);
-        });
-        empty.hidden = !models.length || visibleModels.length > 0;
-      };
-      const knownBrand = brands.find(item => item.name === brand);
-      const fallbackModels = knownBrand
-        ? knownBrand.models.map(name => ({ name, image: "", details: "" }))
-        : [];
-      const showFallbackModels = message => {
-        models = fallbackModels;
-        renderModels();
-        status.textContent = fallbackModels.length
-          ? message
-          : `No ${brand} models are listed yet. Please contact us for help.`;
-        status.hidden = !fallbackModels.length;
-      };
-      search.addEventListener("input", renderModels);
-      window.hfmFetch(`/api/devices/${encodeURIComponent(brand)}`)
-        .then(async response => {
-          const result = await response.json();
-          if (!response.ok) throw new Error(result.message || "Models could not be loaded.");
-          if (!result || !Array.isArray(result.models)
-            || result.models.some(model => !model || typeof model.name !== "string" || !model.name.trim())) {
-            throw new Error("The phone catalog returned an invalid model list.");
-          }
-          const dynamicModels = result.models.map(model => ({
-            name: model.name.trim(),
-            image: typeof model.image === "string" ? model.image : "",
-            details: typeof model.details === "string" ? model.details : ""
-          }));
-          models = mergeModels(fallbackModels, dynamicModels);
-          title.textContent = typeof result.brand === "string" && result.brand.trim() ? result.brand : brand;
-          if (!dynamicModels.length) {
-            showFallbackModels("Showing popular models. Repair availability is confirmed when you book.");
-            return;
-          }
+            }
+            const copy = document.createElement("div");
+            copy.className = "phone-model-copy";
+            const heading = document.createElement("h2");
+            heading.textContent = model.name;
+            copy.append(heading);
+            if (model.details) {
+              const detail = document.createElement("p");
+              detail.textContent = model.details;
+              copy.append(detail);
+            }
+            const book = document.createElement("a");
+            book.className = "button small";
+            book.href = `service-selection.html?brand=${encodeURIComponent(brand)}&model=${encodeURIComponent(model.name)}`;
+            book.textContent = "Choose a service";
+            copy.append(book);
+            card.append(visual, copy);
+            grid.append(card);
+          });
+          empty.hidden = !models.length || visibleModels.length > 0;
+        };
+        const knownBrand = brands.find(item => item.name === brand);
+        const fallbackModels = knownBrand
+          ? knownBrand.models.map(name => ({ name, image: "", details: "" }))
+          : [];
+        const showFallbackModels = message => {
+          models = fallbackModels;
           renderModels();
-          status.textContent = "";
-          status.hidden = true;
-        })
-        .catch(error => {
-          console.error(`Could not load ${brand} models:`, error);
-          showFallbackModels(fallbackModels.length
-            ? "The live catalog is unavailable. Showing popular models; repair availability is confirmed when you book."
-            : error instanceof TypeError
-              ? "Could not connect to the phone catalog. Please try again later."
-              : error.message);
-        });
+          status.textContent = fallbackModels.length
+            ? message
+            : `No ${brand} models are listed yet. Please contact us for help.`;
+          status.hidden = !fallbackModels.length;
+        };
+        search.addEventListener("input", renderModels);
+        window.hfmFetch(`/api/devices/${encodeURIComponent(brand)}`)
+          .then(async response => {
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.message || "Models could not be loaded.");
+            if (!result || !Array.isArray(result.models)
+              || result.models.some(model => !model || typeof model.name !== "string" || !model.name.trim())) {
+              throw new Error("The phone catalog returned an invalid model list.");
+            }
+            const dynamicModels = result.models.map(model => ({
+              name: model.name.trim(),
+              image: typeof model.image === "string" ? model.image : "",
+              details: typeof model.details === "string" ? model.details : ""
+            }));
+            models = mergeModels(fallbackModels, dynamicModels);
+            title.textContent = typeof result.brand === "string" && result.brand.trim() ? result.brand : brand;
+            if (!dynamicModels.length) {
+              showFallbackModels("Showing popular models. Repair availability is confirmed when you book.");
+              return;
+            }
+            renderModels();
+            status.textContent = "";
+            status.hidden = true;
+          })
+          .catch(error => {
+            console.error(`Could not load ${brand} models:`, error);
+            showFallbackModels(fallbackModels.length
+              ? "The live catalog is unavailable. Showing popular models; repair availability is confirmed when you book."
+              : error instanceof TypeError
+                ? "Could not connect to the phone catalog. Please try again later."
+                : error.message);
+          });
+      }
     }
   }
 

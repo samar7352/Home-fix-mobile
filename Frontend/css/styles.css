@@ -45,6 +45,10 @@
     .nav-links a:hover, footer a:hover { color: var(--green); }
     .nav-actions { display: flex; align-items: center; gap: 10px; }
     .nav-actions .button { min-height: 42px; padding: 0 17px; font-size: 13px; }
+    .nav-profile-link { display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; }
+    .nav-profile-link:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+    .nav-profile-avatar { width: 42px; height: 42px; border: 2px solid var(--green); border-radius: 50%; object-fit: cover; }
+    .nav-profile-initial { display: grid; place-items: center; background: #eaf2df; color: var(--green); font: 800 17px Manrope, sans-serif; }
     .menu-toggle { display: none; }
     .hero { padding: 30px 0 0; }
     .hero-frame { min-height: 490px; position: relative; overflow: hidden; border-radius: 24px; background: #31483b; color: #fff; box-shadow: var(--shadow); }
@@ -308,7 +312,8 @@
 .page-form .field.full { grid-column: 1 / -1; }
 .page-form textarea { width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; resize: vertical; }
 .page-form input[type="checkbox"] { accent-color: var(--green); }
-.check-row { display: flex; align-items: flex-start; gap: 9px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.check-row { display: flex; flex-direction: row-reverse; align-items: center; justify-content: flex-end; width: fit-content; max-width: 100%; gap: 7px; margin: 4px 0 2px; color: var(--muted); font-size: 12px; line-height: 1.5; white-space: nowrap; }
+.check-row input[type="checkbox"] { width: 14px; height: 14px; min-height: 14px; flex: 0 0 14px; margin: 0; }
 .contact-layout, .review-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(260px, .8fr); gap: 22px; align-items: start; }
 .contact-info { background: #f0f2eb; }
 .contact-info a:not(.button) { color: var(--green); font-weight: 700; }
@@ -341,6 +346,12 @@
 .account-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .account-actions button:disabled { cursor: wait; opacity: .65; }
 .toolbar { display: flex; gap: 12px; align-items: end; margin: 20px 0 24px; }
+.model-not-listed-toggle { margin: -8px 0 22px; }
+.button.model-not-listed-toggle { min-height: 0; padding: 10px 20px; border-radius: 20px; background: #1b4d3e; color: #fff; }
+.model-not-listed-panel { margin: 0 0 24px; }
+.model-not-listed-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.model-not-listed-heading h2 { margin: 6px 0 0; }
+.model-not-listed-panel .contact-info { padding: 26px; }
 .search-field { display: flex; align-items: center; gap: 10px; width: min(440px, 100%); min-height: 46px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--muted); }
 .search-field input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); }
 .select-filter { display: grid; gap: 7px; color: var(--muted); }
@@ -662,6 +673,7 @@ main[data-page="service-selection"] { padding-right: 360px; }
   header .nav .nav-links > a, header .nav .nav-more { padding: 12px 4px; border-top: 1px solid var(--line); }
   header .nav .nav-more-menu { position: static; width: 100%; margin-top: 8px; box-shadow: none; }
   header .nav .nav-actions { margin-left: auto; }
+  header .nav .nav-profile-avatar { width: 38px; height: 38px; }
   .page-form { grid-template-columns: 1fr; }
   .page-form .field.full { grid-column: auto; }
   .toolbar { align-items: stretch; flex-direction: column; }

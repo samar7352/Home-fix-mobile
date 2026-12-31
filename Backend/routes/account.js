@@ -35,6 +35,7 @@ function publicUser(user) {
     id: user.id,
     name: user.name,
     phone: user.phone || '',
+    address: user.address || '',
     email: user.email || '',
     profilePhotoUrl: user.profilePhoto ? `/api/account/assets/${user.profilePhoto}` : ''
   };
@@ -49,13 +50,64 @@ function validPhone(phone) {
 
 router.use(authenticate);
 
+router.post('/model-not-listed', async (req, res, next) => {
+  try {
+    const { name, phone, brand, model, issue, address, slot } = req.body || {};
+    if (typeof name !== 'string' || !name.trim() || name.trim().length > 80) {
+      return res.status(400).json({ message: 'Enter a name of 1 to 80 characters.' });
+    }
+    if (!validPhone(phone)) {
+      return res.status(400).json({ message: 'Enter a valid contact phone number containing 10 to 15 digits.' });
+    }
+    if (typeof brand !== 'string' || !brand.trim() || brand.trim().length > 60) {
+      return res.status(400).json({ message: 'Enter a valid brand name.' });
+    }
+    if (typeof model !== 'string' || !model.trim() || model.trim().length > 100) {
+      return res.status(400).json({ message: 'Enter a valid model number.' });
+    }
+    if (typeof issue !== 'string' || !validRepairIssues([issue])) {
+      return res.status(400).json({ message: 'Choose a valid repair issue.' });
+    }
+    if (typeof address !== 'string' || !address.trim() || address.trim().length > 500) {
+      return res.status(400).json({ message: 'Enter a valid delivery address of 500 characters or fewer.' });
+    }
+    if (typeof slot !== 'string'
+      || !/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun), \d{1,2} [A-Z][a-z]{2}, (10 am-1 pm|2 pm-5 pm)$/.test(slot.trim())) {
+      return res.status(400).json({ message: 'Choose a valid preferred visit time.' });
+    }
+
+    const issues = [issue];
+    const repair = await Repair.create({
+      owner: req.user._id,
+      customerName: name.trim(),
+      phone: phone.replace(/\D/g, ''),
+      reference: `HF-${crypto.randomBytes(4).toString('hex').toUpperCase()}`,
+      brand: brand.trim(),
+      model: model.trim(),
+      issue: issue.trim(),
+      issues,
+      address: address.trim(),
+      slot: slot.trim()
+    });
+    return res.status(201).json({ repair });
+  } catch (error) {
+    if (error.code === 11000) {
+      return res.status(409).json({ message: 'We could not assign a repair reference. Please submit your request again.' });
+    }
+    if (error.name === 'ValidationError') {
+      return res.status(400).json({ message: Object.values(error.errors)[0].message });
+    }
+    return next(error);
+  }
+});
+
 router.get('/profile', (req, res) => {
   res.json({ user: publicUser(req.user) });
 });
 
 router.patch('/profile', async (req, res, next) => {
   try {
-    const { name, email, phone } = req.body || {};
+    const { name, email, phone, address } = req.body || {};
     if (typeof name !== 'string' || !name.trim() || name.trim().length > 80) {
       return res.status(400).json({ message: 'Enter a name of 1 to 80 characters.' });
     }
@@ -65,10 +117,14 @@ router.patch('/profile', async (req, res, next) => {
     if (phone && !validPhone(phone)) {
       return res.status(400).json({ message: 'Enter a valid phone number containing 10 to 15 digits.' });
     }
+    if (address !== undefined && (typeof address !== 'string' || address.length > 500)) {
+      return res.status(400).json({ message: 'Enter an address of 500 characters or fewer.' });
+    }
 
     req.user.name = name.trim();
     req.user.email = email.trim().toLowerCase() || undefined;
     req.user.phone = phone ? phone.replace(/\D/g, '') : undefined;
+    if (address !== undefined) req.user.address = address.trim();
     await req.user.save();
     return res.json({ user: publicUser(req.user), message: 'Your profile has been saved.' });
   } catch (error) {
@@ -250,8 +306,10 @@ router.post('/repairs', async (req, res, next) => {
     if (req.user.phone && req.user.phone !== normalizedPhone) {
       return res.status(400).json({ message: 'Update your account phone number before placing a repair request.' });
     }
-    if (!req.user.phone) {
+    const normalizedAddress = address.trim();
+    if (!req.user.phone || req.user.address !== normalizedAddress) {
       req.user.phone = normalizedPhone;
+      req.user.address = normalizedAddress;
       await req.user.save();
     }
 
