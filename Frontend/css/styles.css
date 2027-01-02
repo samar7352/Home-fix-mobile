@@ -254,7 +254,7 @@
 .slide:nth-of-type(1).slide-home {
   align-items: center;
   background-color: #f0f1e9;
-  background-image: url("/assets/banner.jpeg");
+  background-image: url("../assets/banner.jpeg");
   background-position: center 30%;
   background-size: 100%100%;
   color: var(--ink);

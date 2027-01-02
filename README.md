@@ -2,17 +2,19 @@
 
 ## Run locally
 
-1. Install Node.js 20 or newer and run `npm install`.
-2. Copy `.env.example` to `.env`.
+1. Install Node.js 20 or newer and run `npm install` from `Backend`.
+2. Copy `Backend/.env.example` to `Backend/.env`.
 3. Configure `MONGODB_URI`, a private `SESSION_SECRET` of at least 32 characters, and the Clerk `CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` from your Clerk Dashboard.
 4. Set `NEXT_PUBLIC_API_URL` to the backend's public URL (for example, the Render service URL) and `PUBLIC_BASE_URL` to the canonical public URL of the site. Configure provider settings below to enable online payments and SMS follow-ups.
-5. Run `npm start` and open `http://localhost:3000`. Do not open the HTML files directly from disk.
+5. Run `node server.js` from `Backend` and open `http://localhost:5002`. Do not open the HTML files directly from disk.
+
+To preview with VS Code Live Server, start the backend as above, then open a page in `Frontend` with Live Server. Local Live Server ports 5500–5599 automatically use the backend at `http://localhost:5002`; keep both servers running for API-backed features such as bookings, model images, and account sign-in. Other pages and assets also work from the `Frontend` folder.
 
 Keep `.env` private. The website and its API share the same origin; accounts, bookings, contact messages, service prices, recovery challenges, and uploaded image data are stored in MongoDB. On startup, the terminal prints the connected database name. Password sign-ups are stored in the `users` collection in that database, so verify MongoDB Compass or Atlas is showing the same database named in the startup message.
 
 ## Admin workspace
 
-- Open `http://localhost:3000/admin/` and sign in through Clerk. To grant admin access, set the intended Clerk user's **Public metadata** to `{"role":"admin"}` in the Clerk Dashboard. Configure a Clerk JWT template named `SamarAnwar` with the claim `"metadata": "{{user.public_metadata}}"`. The browser requests that template and sends its token in the `Authorization: Bearer` header; admin middleware verifies the signed token and checks its role claim on every request. Set `CLERK_JWT_TEMPLATE` if your template has a different name. A local database account ID does not grant admin access.
+- Open `http://localhost:5002/admin/` and sign in through Clerk. To grant admin access, set the intended Clerk user's **Public metadata** to `{"role":"admin"}` in the Clerk Dashboard. Configure a Clerk JWT template named `SamarAnwar` with the claim `"metadata": "{{user.public_metadata}}"`. The browser requests that template and sends its token in the `Authorization: Bearer` header; admin middleware verifies the signed token and checks its role claim on every request. Set `CLERK_JWT_TEMPLATE` if your template has a different name. A local database account ID does not grant admin access.
 - The admin workspace includes booking totals and status management, active-account counts, registered customers, revenue from completed bookings, editable service prices, and a contact-message inbox.
 - The **Service catalog** manages a unique entry for each brand, model, and repair issue. Add, edit, or delete entries and set quality options, customer-facing warranty details, starting price, percentage discount, preview image URL/site path, stock status, and special-offer status. Warranty details and configured quality options appear on the service-selection page. Admins can upload model and repair-preview images; the server center-crops them to 4:3 and 3:2 respectively, stores optimized WebP files in `Frontend/assets/catalog`, and serves them under `/assets/catalog`. Existing image URLs and CSV imports remain supported. The booking page loads matching catalog details and offers shareable brand/model/issue URLs; missing entries remain requestable and are confirmed by the service team. If the catalog is empty or temporarily unavailable, public brand and model browsing falls back to common suggestions, with availability confirmed by the service team.
 - Catalog entries can be imported and exported as CSV files that open in Excel. The header order is `brand,model,modelImage,modelDetails,issue,qualityOptions,warrantyDetails,price,discountPercent,previewImage,inStock,specialOffer`; separate quality options with `|`. Imports update matching entries and add new combinations. Use `true`/`false` (or `yes`/`no`) for stock and offer values. Previous CSV formats remain supported. Imports are validated before writes and limited to 5 MB.
@@ -20,7 +22,7 @@ Keep `.env` private. The website and its API share the same origin; accounts, bo
 - The **Warranties** admin section sets the Super Quality warranty duration and whether released forms are accessible. For a Super Quality screen booking, the admin can release a form only after the repair is completed and payment is confirmed, set the booking-specific duration, or revoke access. Good Quality screen repairs have no warranty.
 - Admins can record **Repair declined** after the device has been opened and repair is declined. This marks the mandatory ₹99 inspection fee due and makes it payable from the confirmation/tracking flow; it is never charged in advance.
 - The admin workspace's **About Me** editor manages the public portfolio profile, bio, skills, tools, project details, service and social links, quote, and profile photo. Photos can be repositioned and zoom-cropped before upload.
-- The portfolio is available at `http://localhost:3000/about-us.html`; its featured HomeFixMobile project has a dedicated project page. About Me content is stored in MongoDB and its public read endpoint does not expose admin access.
+- The portfolio is available at `http://localhost:5002/about-us.html`; its featured HomeFixMobile project has a dedicated project page. About Me content is stored in MongoDB and its public read endpoint does not expose admin access.
 - Admin APIs require a valid Clerk JWT and an `admin` role in its `metadata.role` claim (case-insensitive). The shared Clerk browser SDK initializes on public pages as well as the admin page, preserving Clerk's session while navigating between them. The existing customer account login remains separate.
 
 ## Optional provider setup

@@ -14,12 +14,43 @@ const portfolioRoutes = require('./routes/portfolio');
 const chatRoutes = require('./routes/chat');
 
 const app = express();
-const port = process.env.PORT || 3000;
+const port = process.env.PORT || 5002;
 const frontendDirectory = path.join(__dirname, '..', 'Frontend');
 const apiConfigScript = fs.readFileSync(path.join(frontendDirectory, 'js', 'api-config.js'), 'utf8');
 
+function isLiveServerOrigin(origin) {
+  if (!origin) return false;
+  try {
+    const parsedOrigin = new URL(origin);
+    const portNumber = Number(parsedOrigin.port);
+    return parsedOrigin.protocol === 'http:'
+      && ['localhost', '127.0.0.1'].includes(parsedOrigin.hostname)
+      && portNumber >= 5500
+      && portNumber <= 5599
+      && parsedOrigin.origin === origin;
+  } catch {
+    return false;
+  }
+}
+
 // Log each request, its response status, and how long it took.
 app.use(morgan('dev'));
+
+// Permit the local VS Code Live Server frontend to call this backend.
+app.use((req, res, next) => {
+  const origin = req.get('Origin');
+  if (!isLiveServerOrigin(origin)) return next();
+
+  res.set('Access-Control-Allow-Origin', origin);
+  res.set('Access-Control-Allow-Credentials', 'true');
+  res.vary('Origin');
+  if (req.method === 'OPTIONS') {
+    res.set('Access-Control-Allow-Methods', 'GET,POST,PATCH,DELETE,OPTIONS');
+    res.set('Access-Control-Allow-Headers', 'Content-Type,Authorization');
+    return res.status(204).end();
+  }
+  return next();
+});
 
 // Allow short chat history without increasing the body limit for other APIs.
 app.use('/api/chat', express.json({ limit: '32kb' }));

@@ -325,17 +325,27 @@ test('Express serves catalog assets at the new path and keeps previous catalog U
   await new Promise(resolve => server.once('listening', resolve));
   const { port } = server.address();
 
-  async function getStatus(urlPath) {
+  async function getResponse(urlPath, origin) {
     return new Promise((resolve, reject) => {
-      http.get({ hostname: '127.0.0.1', port, path: urlPath }, response => {
+      http.get({
+        hostname: '127.0.0.1',
+        port,
+        path: urlPath,
+        headers: origin ? { Origin: origin } : {}
+      }, response => {
         response.resume();
-        response.on('end', () => resolve(response.statusCode));
+        response.on('end', () => resolve(response));
       }).on('error', reject);
     });
   }
 
-  assert.equal(await getStatus(`/assets/catalog/${encodeURIComponent(filename)}`), 200);
-  assert.equal(await getStatus(`/uploads/catalog/${encodeURIComponent(filename)}`), 200);
+  const liveServerResponse = await getResponse(
+    `/uploads/catalog/${encodeURIComponent(filename)}`,
+    'http://127.0.0.1:5501'
+  );
+  assert.equal(liveServerResponse.statusCode, 200);
+  assert.equal(liveServerResponse.headers['access-control-allow-origin'], 'http://127.0.0.1:5501');
+  assert.equal((await getResponse(`/assets/catalog/${encodeURIComponent(filename)}`)).statusCode, 200);
 });
 
 test('frontend API config routes requests through the configured backend URL', async t => {
@@ -374,6 +384,61 @@ test('frontend API config routes requests through the configured backend URL', a
   assert.equal(fetchCall.url, 'https://backend.example.test/api/login');
   assert.equal(fetchCall.options.credentials, 'include');
   assert.equal(fetchCall.options.method, 'POST');
+});
+
+test('frontend API config uses the local backend when served by Live Server', async () => {
+  const script = await fs.readFile(path.join(__dirname, '..', 'Frontend', 'js', 'api-config.js'), 'utf8');
+  const apiWindow = {
+    location: {
+      hostname: '127.0.0.1',
+      port: '5501',
+      origin: 'http://127.0.0.1:5501',
+      href: 'http://127.0.0.1:5501/Frontend/brand-models.html?brand=Realme'
+    }
+  };
+  vm.runInNewContext(script, { window: apiWindow, URL, fetch: () => {} });
+  assert.equal(apiWindow.hfmApiUrl('/api/devices'), 'http://127.0.0.1:5002/api/devices');
+  assert.equal(
+    apiWindow.hfmImageUrl('/uploads/catalog/phone.webp'),
+    'http://127.0.0.1:5501/Frontend/assets/catalog/phone.webp'
+  );
+  assert.equal(apiWindow.hfmImageUrl('https://images.example.test/phone.webp'), 'https://images.example.test/phone.webp');
+});
+
+test('Live Server API requests support credentialed CORS only from local Live Server origins', async t => {
+  const server = app.listen(0, '127.0.0.1');
+  t.after(() => new Promise(resolve => server.close(resolve)));
+  await new Promise(resolve => server.once('listening', resolve));
+  const { port } = server.address();
+
+  async function request(origin) {
+    return new Promise((resolve, reject) => {
+      const request = http.request({
+        hostname: '127.0.0.1',
+        port,
+        path: '/api/devices',
+        method: 'OPTIONS',
+        headers: {
+          Origin: origin,
+          'Access-Control-Request-Method': 'POST',
+          'Access-Control-Request-Headers': 'content-type'
+        }
+      }, response => {
+        response.resume();
+        response.on('end', () => resolve(response));
+      });
+      request.on('error', reject);
+      request.end();
+    });
+  }
+
+  const allowed = await request('http://127.0.0.1:5501');
+  assert.equal(allowed.statusCode, 204);
+  assert.equal(allowed.headers['access-control-allow-origin'], 'http://127.0.0.1:5501');
+  assert.equal(allowed.headers['access-control-allow-credentials'], 'true');
+
+  const blocked = await request('https://untrusted.example');
+  assert.equal(blocked.headers['access-control-allow-origin'], undefined);
 });
 
 test('catalog image uploads reject files that are not valid images', async () => {

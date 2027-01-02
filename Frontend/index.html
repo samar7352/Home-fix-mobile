@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <div class="topline">Bhagalpur's trusted doorstep phone care <span aria-hidden="true">·</span> <a href="tel:+916202128791">Call 6202128791</a></div>
@@ -31,8 +31,6 @@
       <div class="hero-frame" id="heroFrame">
         <article class="slide slide-home active" aria-label="HomeFix Mobile doorstep repair in Bhagalpur">
           <div class="slide-content">
-            <span class="eyebrow">Now serving Bhagalpur</span>
-            <p>Get doorstep phone repair within 1 hour, with free delivery.</p>
             <button class="button" data-dialog="bookingDialog">Book a Repair <span aria-hidden="true">→</span></button>
           </div>
           <p class="hero-policy-note"><span aria-hidden="true">•</span> ₹99 only if you decline repair</p>
@@ -175,7 +173,7 @@
   </div></dialog>
   <dialog id="cancelDialog"><div class="dialog-inner"><div class="dialog-head"><div><span class="eyebrow">Manage your booking</span><h2 id="cancelTitle">Cancel a booking</h2><p>Enter the reference number and contact number used for your booking.</p></div><button class="icon-button" data-close aria-label="Close dialog">×</button></div><form id="cancelForm"><div class="form-grid"><div class="field full"><label for="cancelRef">Booking / order reference</label><input id="cancelRef" required placeholder="e.g. HF-12345"></div><div class="field full"><label for="cancelPhone">Contact phone number</label><input id="cancelPhone" type="tel" required pattern="[0-9\x2B\x28\x29\x20\x2D]{10,15}" placeholder="10-digit number"></div></div><div class="dialog-actions"><button class="button outline" type="button" data-close>Keep booking</button><button class="button">Request cancellation</button></div><p class="notice" id="cancelNotice" role="status"></p></form></div></dialog>
   <dialog id="infoDialog"><div class="dialog-inner"><div class="dialog-head"><div><span class="eyebrow">HomeFix Mobile</span><h2 id="infoTitle">Information</h2></div><button class="icon-button" data-close aria-label="Close dialog">×</button></div><p id="infoCopy" class="info-copy"></p></div></dialog>
-  <script src="/js/api-config.js" defer></script>
+  <script src="js/api-config.js" defer></script>
   <script src="js/device-brands.js" defer></script>
   <script src="js/pages.js" defer></script>
   <script src="js/site.js" defer></script>

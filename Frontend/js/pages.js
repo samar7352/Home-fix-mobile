@@ -628,7 +628,7 @@
             visual.className = "phone-model-visual";
             if (model.image && (/^https?:\/\//i.test(model.image) || (model.image.startsWith("/") && !model.image.startsWith("//")))) {
               const image = document.createElement("img");
-              image.src = model.image;
+              image.src = window.hfmImageUrl(model.image);
               image.alt = `${brand} ${model.name}`;
               image.loading = "lazy";
               image.addEventListener("error", () => {

@@ -1,6 +1,6 @@
 if (!window.hfmClerkReady) {
   const clerkProvider = document.createElement("script");
-  clerkProvider.src = "/js/clerk-provider.js";
+  clerkProvider.src = new URL("clerk-provider.js", document.currentScript.src).toString();
   clerkProvider.async = true;
   document.head.append(clerkProvider);
 }
